@@ -1,0 +1,198 @@
+# PQMap
+
+**Mapping Post-Quantum Migration Risk in Binary Cryptographic Code**
+
+PQMap is an embedding-based workflow for finding cryptographic functions in
+compiled binaries that are relevant to post-quantum migration. It decompiles
+binaries with Ghidra, exports function-level pseudo-code, trains a contrastive
+embedding model on labeled function pairs, and performs nearest-neighbor
+retrieval over a labeled reference corpus.
+
+The project is intended as a reverse-engineering aid. It does not prove that a
+binary contains a vulnerability in the traditional software-security sense.
+Instead, it helps prioritize functions related to classical
+public-key cryptography such as RSA, DH, DSA, ECDH, ECDSA, or EdDSA, which are
+relevant to migration in a post-quantum threat model.
+
+## Repository Layout
+
+```text
+Analyzer/                  Ghidra analyzer wrapper and Java export script
+Representation/            Pseudo-code embedding helpers
+tool.py                    Binary Ghidra pseudo-code export entry point
+Training/                  Pair dataset loading, model, training, inference
+DatasetBuilder/            Training/evaluation pair construction code
+Labeling/                  Rule-based and manual-review label utilities
+Inference/                 Inference corpus, sharded embedding, and retrieval
+Evaluation/                Retrieval/category evaluation code
+```
+
+Large generated artifacts are intentionally not part of the repository:
+checkpoints, exported corpora, Ghidra projects, extracted binaries, HuggingFace
+datasets, and embedding pickle files.
+
+## Requirements
+
+- Ghidra with `analyzeHeadless` available
+
+Install Python dependencies:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+If Ghidra is not on `PATH`, pass its headless analyzer explicitly:
+
+```bash
+--headless-path /path/to/ghidra/support/analyzeHeadless
+```
+
+## Pipeline Overview
+
+### 1. Export Pseudo-Code From Binaries
+
+For one binary:
+
+```bash
+python3 tool.py \
+  /path/to/libcrypto.so \
+  output/openssl/example_pseudo.json \
+  --library openssl \
+  --representation "" \
+  --headless-path /path/to/analyzeHeadless \
+  --timeout 1800
+```
+
+Each output JSON contains one record per discovered function, including name,
+address, size, basic-block count, opcode hash, and decompiled pseudo-code.
+
+### 2. Build Pair Dataset
+
+Pair construction uses canonical function identities from
+`labels/trusted_symbols.json`. Positive pairs share the same canonical
+identifier; negative pairs use different canonical identifiers.
+
+```bash
+python3 -m DatasetBuilder.build_pairs \
+  --inputs input_path \
+  --label_map labels/trusted_symbols.json \
+  --canonical_strategy none \
+  --model_name model_path \
+  --output_dir output_path \
+  --neg_ratio 2 \
+  --hard_neg_fraction 0.5 \
+  --max_pos_per_id 2 \
+  --max_train_pairs 16000 \
+  --max_eval_pairs 4000 \
+  --max_len 512 \
+  --min_size 20 \
+  --min_bb 2
+```
+
+For no-name experiments, include the argument:
+
+```bash
+--symbol-normalization function_names
+```
+
+### 3. Train
+
+```bash
+python3 -m Training.train train \
+  --model-path checkpoints/model_path \
+  --train-ds train_ds_path \
+  --eval-ds eval_ds_path \
+  --output-dir checkpoints/output_path \
+  --batch-size 8 \
+  --eval-batch-size 32 \
+  --epochs 2 \
+  --lr 1e-5 \
+  --warmup-steps 200 \
+  --logging-step 100 \
+  --eval-steps 500
+```
+
+### 4. Build Inference Corpus
+
+```bash
+python3 -m Inference.build_dataset \
+  --inputs input_path \
+  --label_map labels/trusted_symbols.json \
+  --tokenizer ./checkpoints/tokenizer_path \
+  --output output_path \
+  --metadata metadata.jsonl \
+  --max_len 512 \
+  --min_size 20 \
+  --min_bb 2
+```
+
+### 5. Embed Corpus
+
+```bash
+python3 -m Inference.infer_sharded \
+  --model-path model_path \
+  --ds-path dataset_path \
+  --out-path file.pkl \
+  --batch-size 128
+```
+
+### 6. Build Category Labels
+
+```bash
+python3 -m Labeling.build_pq_categories \
+  --metadata metadata.jsonl \
+  --output labels/new_labels.json \
+  --details-output labels/new_labels_details.jsonl
+```
+
+The category map uses broad migration-oriented classes:
+
+- `classical_pq_vulnerable`
+- `pqc_kem`
+- `pqc_signature`
+- `noncrypto`
+
+### 7. Evaluate Retrieval
+
+```bash
+python3 -m Evaluation.evaluate_retrieval \
+  --embeddings embeddings.pkl \
+  --metadata metadata.jsonl \
+  --categories labels/labels.json \
+  --output reports/retrieval_eval.json \
+  --details-output reports/retrieval_eval_details.jsonl \
+  --k-values 1 5 10 \
+  --max-queries 5000 \
+  --exclude-same-canonical
+```
+
+## Manual Review Files
+
+The manual review JSONL files are small enough to version if they are part of
+the reported evaluation:
+
+```text
+labels/manual_review_seed_v3_sourceopts.jsonl
+labels/pq_categories_manual_v3_sourceopts.json
+```
+
+Rows marked `review_status: "skip"` are excluded from the strict manual
+benchmark. The generated `pq_categories_manual_*.json` files are derived from
+the reviewed JSONL.
+
+
+## Attribution
+
+The training code in this repository was developed from the code released with
+the Dejina binary function similarity tool. The original project resources are
+available from the authors' open-source page:
+
+```text
+https://sites.google.com/view/bfsd-study/open-source?authuser=0
+```
+
+The distributed tools archive did not include an explicit license file at the
+time this project was prepared. This repository therefore includes this
+attribution to acknowledge the source of the training-code foundation.
