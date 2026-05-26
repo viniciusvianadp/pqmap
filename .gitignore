@@ -1,0 +1,47 @@
+# Local Python environment and caches
+venv/
+.venv/
+__pycache__/
+*/__pycache__/
+*.py[cod]
+
+# Generated model checkpoints and datasets
+checkpoints/
+datasets_*/
+datasets_infer/
+
+# Generated embeddings, reports, and logs
+*.pkl
+*.log
+reports/
+
+# Ghidra projects, temp dirs, and caches
+gh_proj/
+ghidra_projects/
+ghidra_tmp/
+ghidra_cache/
+ghidra_*/
+
+# Downloaded, extracted, or compiled binaries and pseudo-code exports
+third_lib/
+openssl/
+output/
+
+# Notebook experiments and Colab-specific files
+colab/
+
+# Sample binaries and generated sample outputs
+sample_output/
+sample_nc_output/
+sample_nc_output2/
+sample_nc_output3/
+sample_*/
+samples_files_originals/
+samples_*/
+
+# Local notes and scratch files
+commands.md
+*temp*
+*_temp_notes.py
+*_constr.py
+
