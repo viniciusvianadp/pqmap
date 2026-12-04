@@ -1,0 +1,9 @@
+scope,status,symbols
+all,address_resolves_duplicate_name,11402
+all,unique_name_address_agrees,18746
+mbedtls,address_resolves_duplicate_name,1819
+mbedtls,unique_name_address_agrees,1687
+nettle,address_resolves_duplicate_name,678
+nettle,unique_name_address_agrees,2403
+openssl,address_resolves_duplicate_name,8905
+openssl,unique_name_address_agrees,14656

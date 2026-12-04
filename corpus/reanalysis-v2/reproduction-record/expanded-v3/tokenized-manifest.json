@@ -1,0 +1,64 @@
+{
+  "source_dataset": "/content/drive/MyDrive/dejina/corpus/reanalysis-v2/pairs-expanded-v3",
+  "source_manifest_sha256": "ff531b705f067b11330b1d4ed0c6988989b33b4b781715d9eeaa1079efa4c78e",
+  "source_endpoint_catalog_sha256": "4105e9138c1258fc71bee2b0570faf99229f1319c4b7bbea376f71bffa6217f4",
+  "source_pair_sha256": {
+    "train": "081df28327055cea9f9a75a884c287ef9cca8c487631d655496bb68466d9f2b6",
+    "validation": "0a09145460b31f09d01dceda5d54c29256a9fbe7f82bbbffcecf62d3a8497d8d"
+  },
+  "blind_test_policy": "blind_test_pairs.jsonl was not read or tokenized",
+  "tokenizer_path": "/content/drive/MyDrive/dejina/checkpoints/full_1e",
+  "tokenizer_file_sha256": {
+    "added_tokens.json": "18ac7a55632acc7fc3091ce729dcbebc51379d0a7afb6d198b21a70dc75e850b",
+    "config.json": "0972af52396630617c37b670c49474d9432a7cab281c23c8e6488e83acd433b0",
+    "configuration_bert.py": "d018de11bcb62cedf436c8876459e5cd119d1faf72bc107338576a6d1b8eeea5",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model.safetensors": "6779a34df0be7b81bf38eeb93bd2b113a4fa85013843a6d3fcf63c0eca83baed",
+    "modeling_bert.py": "8f96ef0576401f6b996f9b72ad34e13190139eec1195767516485876434bb612",
+    "special_tokens_map.json": "dfbec48c0c6175cddb4e6a2d937c64bcbba3c82cedaddb51cd151124625c37ba",
+    "tokenizer_config.json": "ac5802635b787c7d584b87b75f633979bf26627f3ee988e8167c99be63395ce2",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "max_length": 512,
+  "tokenize_batch_size": 128,
+  "splits": {
+    "train": {
+      "pairs": 2132,
+      "positives": 1066,
+      "negatives": 1066,
+      "columns": [
+        "input_ids1",
+        "attention_mask1",
+        "input_ids2",
+        "attention_mask2",
+        "score",
+        "left_endpoint_id",
+        "right_endpoint_id",
+        "canonical_id",
+        "family",
+        "component",
+        "reason"
+      ],
+      "saved_dataset": "train"
+    },
+    "validation": {
+      "pairs": 660,
+      "positives": 330,
+      "negatives": 330,
+      "columns": [
+        "input_ids1",
+        "attention_mask1",
+        "input_ids2",
+        "attention_mask2",
+        "score",
+        "left_endpoint_id",
+        "right_endpoint_id",
+        "canonical_id",
+        "family",
+        "component",
+        "reason"
+      ],
+      "saved_dataset": "validation"
+    }
+  }
+}

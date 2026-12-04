@@ -1,0 +1,15 @@
+{
+  "binary": "libcrypto",
+  "repetition": 1,
+  "phase": "pilot",
+  "binary_sha256": "aa01e614af634bc7c8b678c9250b5c4f613c61989bacf0a5d6aed6570e7dcabd",
+  "exported_functions": 10749,
+  "eligible_functions": 10749,
+  "embedded_functions": 10749,
+  "returned_candidates": 10,
+  "analysis_and_export": 175.6234610700003,
+  "query_embedding_including_model_load": 28123.403398586,
+  "retrieval": 0.2518568810010038,
+  "end_to_end": 28303.488741314,
+  "run_directory": "pilot/libcrypto/01/attempt-01"
+}

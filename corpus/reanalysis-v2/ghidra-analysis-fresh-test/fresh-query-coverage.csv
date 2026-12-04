@@ -1,0 +1,6 @@
+component,eligible_identities,shared_with_gallery,shared_excluding_all_v2_pair_identities
+libcrypto,2537,2470,2100
+libhogweed,204,193,0
+libmbedcrypto,695,480,227
+libnettle,230,198,2
+libssl,230,227,14

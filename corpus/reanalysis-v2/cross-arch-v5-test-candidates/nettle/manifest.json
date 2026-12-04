@@ -1,0 +1,29 @@
+{
+  "reference": "libnettle8_3.8.1-2_amd64",
+  "conditions": {
+    "amd64-cross-version": "libnettle8_3.7.3-1_amd64",
+    "arm64-cross-version": "libnettle8_3.7.3-1_arm64"
+  },
+  "shared_identities": 251,
+  "queries": 227,
+  "gallery_size": 263,
+  "v4_unseen_identity_policy": "exclude both training pair endpoints",
+  "reference_binary_seen_in_v4": true,
+  "v4_training_pairs_sha256": "55877af9f195b7fbdc217dce4c66545fe99fa5771392ab3fb7d0f126abf78e20",
+  "export_sha256": {
+    "libnettle8_3.8.1-2_amd64": "23cce840a055ac04b99789dc2c806f255bf841930f11740e6e523dc701ffe097",
+    "libnettle8_3.7.3-1_amd64": "7c1106b89d310507f1f21670108c9d9fc25555edb853d662891ac4038505155c",
+    "libnettle8_3.7.3-1_arm64": "76d8bf93a933e35ecbeb988ac6a9f00589bfc5ea2c3451b884444a0d80a79f27"
+  },
+  "output_sha256": {
+    "amd64-cross-version/endpoints.jsonl": "796858520038d8dc1a98eba4887e58d3380f02f0233065387a45e87ac85cca5e",
+    "amd64-cross-version/eval.json": "1a73d3b904d725854dd3fd7c7648c9d9f313dc6d3893a55e28244c11ee202f33",
+    "amd64-cross-version/eval_pairs.jsonl": "d96eb6a4b3fe6d3bfb3b311c840f7076de9b145dc9aa5fbdf6faf50c3ba5d3c2",
+    "amd64-cross-version/functions.json": "7616641557af668c923108d32f42e66269351f69949a02595b0608879e4b8e6a",
+    "arm64-cross-version/endpoints.jsonl": "981a9c53fd38779440cac54083978d27eb1f6577785824e0d79a21737df43ef0",
+    "arm64-cross-version/eval.json": "7ef48ac1f80d954ffea27eca0a8e0815cf6253661ac096b9641561fc0dfabb25",
+    "arm64-cross-version/eval_pairs.jsonl": "d6cf1d371d56c62297702c3074af86f3db4d82de1d7da3a43714554f4e45f5b0",
+    "arm64-cross-version/functions.json": "7bdd65dbf89cd4dc35c9f4ea726aeb96b968b93e5c234ec6c3456af2c45800a9"
+  },
+  "query_identities_seen_in_prior_pilot": 226
+}

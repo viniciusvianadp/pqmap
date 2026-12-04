@@ -1,0 +1,212 @@
+{
+  "dataset": "reanalysis-v2-priority-three-way",
+  "seed": 20261128,
+  "negative_ratio": 1,
+  "positive_sampling": "one pair per selected canonical identity per component and split",
+  "builder": "pqmap.DatasetBuilder.build_reanalysis_v2_pairs",
+  "builder_sha256": "8ff89228b294c08c19525b5543f5fa97937838b49996ed5f66234eaaebcf0d6a",
+  "identity_policy": "exact address-resolved unique dynamic ELF FUNC/IFUNC symbol; input endpoint inventory already applies quality/trusted-symbol filters",
+  "split_protocol": "two training build groups; one held-out validation query build; one held-out blind-test query build; query positives rank/match against designated training gallery",
+  "gallery_reuse_note": "The gallery binary is assigned to training and reused as a candidate/reference source for validation and blind-test queries. Only canonical identities assigned to each split are emitted; exact endpoint and canonical-identity sets are disjoint. This is a version-held-out query protocol, not binary-disjoint retrieval.",
+  "blind_test_historical_v1_positive_identity_exclusion": true,
+  "v1_positive_identity_count": 550,
+  "components": {
+    "mbedtls/libmbedcrypto": {
+      "training_groups": [
+        "debian/bullseye",
+        "ubuntu/22.04"
+      ],
+      "validation_query_group": "debian/bookworm",
+      "blind_test_query_group": "debian/trixie",
+      "training_gallery_group": "ubuntu/22.04",
+      "identities_before_balancing": {
+        "train": 192,
+        "validation": 192,
+        "blind_test": 191
+      },
+      "identities_selected": {
+        "train": 66,
+        "validation": 66,
+        "blind_test": 66
+      },
+      "historical_v1_ids_removed_from_test": 12
+    },
+    "nettle/libhogweed": {
+      "training_groups": [
+        "debian/bookworm",
+        "ubuntu/22.04"
+      ],
+      "validation_query_group": "debian/trixie",
+      "blind_test_query_group": "ubuntu/24.04-updates",
+      "training_gallery_group": "debian/bookworm",
+      "identities_before_balancing": {
+        "train": 66,
+        "validation": 66,
+        "blind_test": 66
+      },
+      "identities_selected": {
+        "train": 66,
+        "validation": 66,
+        "blind_test": 66
+      },
+      "historical_v1_ids_removed_from_test": 64
+    },
+    "nettle/libnettle": {
+      "training_groups": [
+        "debian/bookworm",
+        "ubuntu/22.04"
+      ],
+      "validation_query_group": "debian/trixie",
+      "blind_test_query_group": "ubuntu/24.04-updates",
+      "training_gallery_group": "debian/bookworm",
+      "identities_before_balancing": {
+        "train": 68,
+        "validation": 67,
+        "blind_test": 66
+      },
+      "identities_selected": {
+        "train": 66,
+        "validation": 66,
+        "blind_test": 66
+      },
+      "historical_v1_ids_removed_from_test": 62
+    },
+    "openssl/libcrypto": {
+      "training_groups": [
+        "debian/bullseye",
+        "debian/bookworm"
+      ],
+      "validation_query_group": "debian/trixie",
+      "blind_test_query_group": "debian/sid",
+      "training_gallery_group": "debian/bookworm",
+      "identities_before_balancing": {
+        "train": 824,
+        "validation": 824,
+        "blind_test": 824
+      },
+      "identities_selected": {
+        "train": 66,
+        "validation": 66,
+        "blind_test": 66
+      },
+      "historical_v1_ids_removed_from_test": 0
+    },
+    "openssl/libssl": {
+      "training_groups": [
+        "debian/bullseye",
+        "debian/bookworm"
+      ],
+      "validation_query_group": "debian/trixie",
+      "blind_test_query_group": "debian/sid",
+      "training_gallery_group": "debian/bookworm",
+      "identities_before_balancing": {
+        "train": 75,
+        "validation": 75,
+        "blind_test": 75
+      },
+      "identities_selected": {
+        "train": 66,
+        "validation": 66,
+        "blind_test": 66
+      },
+      "historical_v1_ids_removed_from_test": 0
+    }
+  },
+  "exploratory_only_components": [
+    {
+      "family": "mbedtls",
+      "component": "libmbedtls",
+      "usable_unique_build_groups": 2,
+      "reason": "fewer than four unique build groups"
+    },
+    {
+      "family": "mbedtls",
+      "component": "libmbedx509",
+      "usable_unique_build_groups": 2,
+      "reason": "fewer than four unique build groups"
+    }
+  ],
+  "splits": {
+    "train": {
+      "pairs": 660,
+      "positive": 330,
+      "negative": 330,
+      "positives_by_component": {
+        "libmbedcrypto": 66,
+        "libnettle": 66,
+        "libcrypto": 66,
+        "libhogweed": 66,
+        "libssl": 66
+      },
+      "pairs_by_family": {
+        "openssl": 264,
+        "mbedtls": 132,
+        "nettle": 264
+      },
+      "canonical_id_count": 437,
+      "endpoint_count": 767,
+      "pair_jsonl_sha256": "1c317d1b4bf5464bbac3127f4af2b74e9dbe4c197f0fea76a76e304e7453f4c9",
+      "evaluator_json_sha256": "7636f45c8267380356829860b5842acf0b0e49f4f9d1b4e52a52bd97cc5b0334"
+    },
+    "validation": {
+      "pairs": 660,
+      "positive": 330,
+      "negative": 330,
+      "positives_by_component": {
+        "libmbedcrypto": 66,
+        "libnettle": 66,
+        "libhogweed": 66,
+        "libssl": 66,
+        "libcrypto": 66
+      },
+      "pairs_by_family": {
+        "openssl": 264,
+        "mbedtls": 132,
+        "nettle": 264
+      },
+      "canonical_id_count": 427,
+      "endpoint_count": 757,
+      "pair_jsonl_sha256": "73dc2c125578c355d4f9f51fad566b1f77d9c273f788d85459b83722c5221bd0",
+      "evaluator_json_sha256": "8bac0f6e1a36396e00155f705739ee1c87ccbdd6fba4614944f1318fe250c3a7"
+    },
+    "blind_test": {
+      "pairs": 660,
+      "positive": 330,
+      "negative": 330,
+      "positives_by_component": {
+        "libnettle": 66,
+        "libhogweed": 66,
+        "libssl": 66,
+        "libcrypto": 66,
+        "libmbedcrypto": 66
+      },
+      "pairs_by_family": {
+        "nettle": 264,
+        "openssl": 264,
+        "mbedtls": 132
+      },
+      "canonical_id_count": 426,
+      "endpoint_count": 756,
+      "pair_jsonl_sha256": "c4de0422794e2d42123e691ff66c0a98f6bd02c4d16fb27203994d023af65c99",
+      "evaluator_json_sha256": "e990daaf466df4ff98099eed84efe816103916959be09a870e18a315d61a929e"
+    }
+  },
+  "input_sha256": {
+    "corpus/reanalysis-v2/ghidra-analysis-v2/address-resolved-endpoints-v2-priority-expanded.csv": "8e42df2af1fe44cb1d894f2eec91a41923c5d161b6fbacd0bd2c6630b5fe47d9",
+    "corpus/reanalysis-v2/ghidra-analysis-v2/analysis-manifest-v2-priority-expanded.csv": "0eb71b0ef4613ea66af12dbdabb384b5e91fe261ee87210a47858898e3612d10",
+    "v1_train_pairs": "d5e7615acecf27163b278a017947a8084cd10f7ecb01250461433b245495e2e4",
+    "v1_eval_pairs": "d27c150e3fa149e52a4a0adc51a84e9d189cab6093d91353c2a6a9f26143556a"
+  },
+  "group_manifest_sha256": "d3a89a1b480d7815e85a9e4a555a3ac4cf0293fee4d43f96285c930de4db87f3",
+  "endpoint_catalog_sha256": "ef8f7777b6c94bc0604e632f3e1d3af093ee1d7e502e37315b5a7786ceebcda8",
+  "identity_intersections": {
+    "train_validation": 0,
+    "train_blind_test": 0,
+    "validation_blind_test": 0
+  },
+  "endpoint_intersections": {
+    "train_validation": 0,
+    "train_blind_test": 0,
+    "validation_blind_test": 0
+  }
+}

@@ -22,6 +22,8 @@ class GhidraAnalyzer(Analyzer):
         extra_env: Optional[Dict[str, str]] = None,
         keep_project: bool = False,
         library: Optional[str] = None,
+        export_names: tuple[str, ...] = (),
+        direct_calls_from: Optional[str] = None,
     ) -> None:
         self.headless_path = self._resolve_headless(headless_path)
         self.script_path = self._resolve_script(script_path)
@@ -32,6 +34,8 @@ class GhidraAnalyzer(Analyzer):
         self.extra_env = extra_env or {}
         self.keep_project = keep_project
         self.library = library
+        self.export_names = export_names
+        self.direct_calls_from = direct_calls_from
 
     def analyze(self, binary_path: str, output_path: str, timeout: Optional[int] = None) -> AnalysisResult:
         bin_path = Path(binary_path).expanduser().resolve()
@@ -73,8 +77,11 @@ class GhidraAnalyzer(Analyzer):
             str(script),
             str(output),
         ]
-        if self.library:
-            cmd.append(self.library)
+        if self.library or self.export_names or self.direct_calls_from:
+            cmd.append(self.library or "unknown")
+            cmd.extend(self.export_names)
+            if self.direct_calls_from:
+                cmd.append(f"--direct-calls-from={self.direct_calls_from}")
         cmd.extend(["-overwrite", "-deleteProject"])
 
         stdout = ""

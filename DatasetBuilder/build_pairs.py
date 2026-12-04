@@ -11,8 +11,10 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from datasets import Dataset
-from transformers import AutoTokenizer
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from datasets import Dataset
 
 RUNTIME_NAME_PATTERNS = (r"^_init$", r"^_fini$", r"^_start$", r"^__libc_csu_", 
                          r"^__do_global_dtors_aux$", r"^frame_dummy$", 
@@ -464,6 +466,8 @@ def encode_pairs(
     max_len: int,
     batch_size: int = 1024,
 ) -> Dataset:
+    from datasets import Dataset
+
     records: list[dict[str, Any]] = []
     for start in range(0, len(pairs), batch_size):
         end = min(start + batch_size, len(pairs))
@@ -485,6 +489,8 @@ def encode_pairs(
     return Dataset.from_list(records)
 
 def load_tokenizer(model_name: str) -> Any:
+    from transformers import AutoTokenizer
+
     try:
         return AutoTokenizer.from_pretrained(
             model_name,

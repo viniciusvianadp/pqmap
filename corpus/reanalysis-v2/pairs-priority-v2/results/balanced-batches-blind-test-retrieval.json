@@ -1,0 +1,52 @@
+{
+  "model": "checkpoints/reanalysis_v2_balanced_batches_v1/best",
+  "tokenizer": "checkpoints/full_1e",
+  "device": "cuda",
+  "max_length": 512,
+  "normalization": "none",
+  "tie_policy": "Uniform ordering within exact score ties for recall and MRR. Display order uses endpoint ID.",
+  "candidate_policy": "all eligible endpoints in the positive pair's reference binary and component",
+  "queries": 330,
+  "candidate_count_range": [
+    198,
+    2478
+  ],
+  "overall": {
+    "queries": 330,
+    "mrr": 0.8757223101405597,
+    "recall@1": 0.8502754820936639,
+    "recall@5": 0.9013774104683195,
+    "recall@10": 0.9239669421487604
+  },
+  "by_family": {
+    "mbedtls": {
+      "queries": 66,
+      "mrr": 0.7665240232853977,
+      "recall@1": 0.7362258953168045,
+      "recall@5": 0.7947658402203857,
+      "recall@10": 0.8471074380165289
+    },
+    "nettle": {
+      "queries": 132,
+      "mrr": 0.9708130950654874,
+      "recall@1": 0.9583333333333334,
+      "recall@5": 0.9848484848484849,
+      "recall@10": 0.9848484848484849
+    },
+    "openssl": {
+      "queries": 132,
+      "mrr": 0.8352306686432127,
+      "recall@1": 0.7992424242424242,
+      "recall@5": 0.8712121212121212,
+      "recall@10": 0.9015151515151515
+    }
+  },
+  "config": {
+    "k_values": [
+      1,
+      5,
+      10
+    ],
+    "dataset": "/content/reanalysis-v2-balanced-blind/retrieval-dataset"
+  }
+}

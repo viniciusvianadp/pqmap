@@ -1,0 +1,5 @@
+package	version	url	sha256	index
+libssl3	3.0.2-0ubuntu1.30	https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl3_3.0.2-0ubuntu1.30_amd64.deb	d1b4636e32ac6d3b95d583ac05ac548b1aa248414bae1c51b14f54be0f8fd7bc	https://archive.ubuntu.com/ubuntu/dists/jammy-updates/main/binary-amd64/Packages.gz
+libmbedcrypto7t64	2.28.8-1	https://archive.ubuntu.com/ubuntu/pool/universe/m/mbedtls/libmbedcrypto7t64_2.28.8-1_amd64.deb	1f0b795a2274f68edddaf2567d738fcee43383c2c4ba802d54ba3b710bbb3228	https://archive.ubuntu.com/ubuntu/dists/noble/universe/binary-amd64/Packages.gz
+libhogweed6t64	3.10.2-1+b1	https://deb.debian.org/debian/pool/main/n/nettle/libhogweed6t64_3.10.2-1+b1_amd64.deb	d5872392a9d3b9b6e06f3dbd07a3f954346226d9fa2f318c4a3b5732b060fc44	https://deb.debian.org/debian/dists/sid/main/binary-amd64/Packages.xz
+libnettle8t64	3.10.2-1+b1	https://deb.debian.org/debian/pool/main/n/nettle/libnettle8t64_3.10.2-1+b1_amd64.deb	213f9f0119cd63efc2529401547bad5f6d2cea4cae5d05cffdef22f19aabb30e	https://deb.debian.org/debian/dists/sid/main/binary-amd64/Packages.xz

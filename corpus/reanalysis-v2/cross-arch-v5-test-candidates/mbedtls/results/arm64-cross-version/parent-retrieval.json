@@ -1,0 +1,39 @@
+{
+  "model": "checkpoints/pq_v5_noname_balanced/best",
+  "tokenizer": "checkpoints/full_1e",
+  "device": "cuda",
+  "max_length": 512,
+  "normalization": "none",
+  "tie_policy": "Uniform ordering within exact score ties for recall and MRR. Display order uses endpoint ID.",
+  "candidate_policy": "all eligible endpoints in the positive pair's reference binary and component",
+  "queries": 33,
+  "candidate_count_range": [
+    166,
+    166
+  ],
+  "overall": {
+    "queries": 33,
+    "mrr": 0.7888022138208427,
+    "recall@1": 0.7424242424242424,
+    "recall@5": 0.8181818181818182,
+    "recall@10": 0.8484848484848485
+  },
+  "by_family": {
+    "mbedtls": {
+      "queries": 33,
+      "mrr": 0.7888022138208427,
+      "recall@1": 0.7424242424242424,
+      "recall@5": 0.8181818181818182,
+      "recall@10": 0.8484848484848485
+    }
+  },
+  "config": {
+    "k_values": [
+      1,
+      5,
+      10
+    ],
+    "dataset": "corpus/reanalysis-v2/cross-arch-v5-test-candidates/mbedtls/arm64-cross-version",
+    "pairs_file": "corpus/reanalysis-v2/cross-arch-v5-test-candidates/mbedtls/arm64-cross-version/eval_pairs.jsonl"
+  }
+}

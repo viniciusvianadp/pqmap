@@ -1,0 +1,63 @@
+{
+  "endpoint_catalog_sha256": "59b40466bf87ba4301ba354eb6c5be9a2203e37e07f9cab3ad574634910aec97",
+  "training_pairs_by_component": {
+    "libcrypto": 9134,
+    "libmbedcrypto": 4182,
+    "libhogweed": 760,
+    "libnettle": 852,
+    "libssl": 1072
+  },
+  "inputs": {
+    "/home/vinicius/Documents/poli/tcc/corpus/reanalysis-v2/pairs-expanded-v3/endpoints.jsonl": "4105e9138c1258fc71bee2b0570faf99229f1319c4b7bbea376f71bffa6217f4",
+    "/home/vinicius/Documents/poli/tcc/corpus/reanalysis-v2/pairs-priority-v2/build-group-split-manifest.csv": "d3a89a1b480d7815e85a9e4a555a3ac4cf0293fee4d43f96285c930de4db87f3",
+    "/home/vinicius/Documents/poli/tcc/corpus/reanalysis-v2/pairs-expanded-v3/validation_pairs.jsonl": "0a09145460b31f09d01dceda5d54c29256a9fbe7f82bbbffcecf62d3a8497d8d",
+    "/home/vinicius/Documents/poli/tcc/corpus/reanalysis-v2/pairs-expanded-v3/blind_test_pairs.jsonl": "25278dba67d495ad65d9f4914276ebb293058be3b4753bc68191182b9a5e9579",
+    "corpus/reanalysis-v2/ghidra-analysis-training-v4/training-endpoints.jsonl": "8707624b72222723c44f6616c2df4c65c70215dedcbf86d428b54b43448ab05d"
+  },
+  "builder_sha256": "6684e450768ecf5afe35f940778bf6774e2ba210c0d09297103196d27ad691e8",
+  "cap_positives_per_component": 4567,
+  "training_build_roles": [
+    "blind_test_query",
+    "train",
+    "train_and_gallery"
+  ],
+  "training_binary_sha256": [
+    "13bbf733c6f15565a8999c19678d5c5d74e087c9b5bd9aa86a368d7075233207",
+    "2d3bda6cfa2d477cd91b8178843d19e081b911a124f04b4be06b6e32c9fabc73",
+    "47d56894948545036bd49aed718393bf6edb93fce222874dad30b59f085ad9ee",
+    "480675ed8d58f9266ced954eb746c74a6c4ae3479bf5dccbcbc56ff0c814b9e4",
+    "51fc92556f11ddce62f3f988d3fe973fab8fb4742032e61a713688581c924262",
+    "55634cc74fd5e73c73ef08196ca91393c55d2d4cb18d366e2621e8ba7c440cb1",
+    "5a3ea7023b2170ac08536e921887adaf0f5c25af41f94573e11f1b32e2fc9074",
+    "63f8ec7a41906ad65a800d27294cdbb34bf6c709252a575ed513a3c048d71019",
+    "6a8310e17b6825987ba3b95fbb57b1c23f8098d5887c62ed813bc723e2b1d55b",
+    "783f803ec035e11f81571957a27ae882a51d96c7c2f8ea47929ae89bada69d0e",
+    "7cc817ff1841b59516d684f357bc0c3fc2cc52c3fa9b4ffb8ce8bdc215f02915",
+    "834c874ecee55e5a41ac6dcee770dd9498bfcdc334edd52247ffb5106545eefd",
+    "908f37f215b7a4f168c01f9cabe93581b535951cdd466268edb23767e5ae30ed",
+    "a245ed916229583d6fe0b07657b3ed945bc148c28cc08b5266295f620d2b91cc",
+    "aa01e614af634bc7c8b678c9250b5c4f613c61989bacf0a5d6aed6570e7dcabd",
+    "c3c606139d4f7776efa4dbd4a6b62e30c916b07a0cafd8c3ef173d6f093607e3",
+    "cab3f5b0a1febd4a80db5319f3bca4a9378c797dc6e5dc8bce36a575eaa77e78",
+    "cdb97bd1093154e053224380c8e9072cd35733b5a362fe0ad10d310900ff90a4",
+    "d0fa156bfb6e7cd2d0ea0f8c164dfe50815b128fc4def6c44aa8a2f5d6ec85ef",
+    "def2b9aab81332e82399546bd73d2f307c870ae671feca0a2f1b06928fef0e2e"
+  ],
+  "splits": {
+    "train": {
+      "pairs": 16000,
+      "positives": 8000,
+      "pair_jsonl_sha256": "55877af9f195b7fbdc217dce4c66545fe99fa5771392ab3fb7d0f126abf78e20"
+    },
+    "validation": {
+      "pairs": 660,
+      "positives": 330,
+      "pair_jsonl_sha256": "0a09145460b31f09d01dceda5d54c29256a9fbe7f82bbbffcecf62d3a8497d8d"
+    },
+    "blind_test": {
+      "pairs": 660,
+      "positives": 330,
+      "pair_jsonl_sha256": "25278dba67d495ad65d9f4914276ebb293058be3b4753bc68191182b9a5e9579"
+    }
+  }
+}

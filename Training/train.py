@@ -32,12 +32,15 @@ def parse_args() -> argparse.Namespace:
     train_p.add_argument("--lr", type=float, default=1e-5)
     train_p.add_argument("--train-size", type=int, default=None, help="Optional train subset size.")
     train_p.add_argument("--eval-size", type=int, default=30000, help="Optional eval subset size.")
-    train_p.add_argument("--warmup-steps", type=int, default=2000)
+    train_p.add_argument("--warmup-steps", type=int, default=10)
     train_p.add_argument("--logging-step", type=int, default=1000)
-    train_p.add_argument("--eval-steps", type=int, default=50000)
+    train_p.add_argument("--eval-steps", type=int, default=25)
     train_p.add_argument("--save-steps", type=int, default=None)
     train_p.add_argument("--drop-last", action="store_true", help="Drop last incomplete batch.")
     train_p.add_argument("--device-id", default=None, help="CUDA_VISIBLE_DEVICES override; use 'cpu' to force CPU.")
+    train_p.add_argument("--balanced-label-batches", action="store_true",
+                         help="Ensure every training batch contains both pair labels.")
+    train_p.add_argument("--seed", type=int, default=20261129, help="Training and batch-order RNG seed.")
 
     infer_p = subparsers.add_parser("infer", help="Run inference to produce embeddings.")
     infer_p.add_argument("--model-path", required=True, help="Model checkpoint path.")
@@ -72,6 +75,8 @@ def main() -> None:
             eval_steps=args.eval_steps,
             save_steps=args.save_steps,
             drop_last=args.drop_last,
+            balanced_label_batches=args.balanced_label_batches,
+            seed=args.seed,
         )
         train_loop(cfg, device)
     elif args.command == "infer":

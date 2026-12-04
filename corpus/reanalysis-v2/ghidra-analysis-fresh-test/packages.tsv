@@ -1,0 +1,5 @@
+package	version	url	sha256	index
+libhogweed6t64	3.10.2-1	https://archive.ubuntu.com/ubuntu/pool/main/n/nettle/libhogweed6t64_3.10.2-1_amd64.deb	1c8c808ab24ff3018ac886e3f311edee0f2d4d97d12d3908be52343e89807046	https://archive.ubuntu.com/ubuntu/dists/resolute/main/binary-amd64/Packages.gz
+libnettle8t64	3.10.2-1	https://archive.ubuntu.com/ubuntu/pool/main/n/nettle/libnettle8t64_3.10.2-1_amd64.deb	83a2a924c11759a2ed6e6f98f456d28e1b026974ce9e6e7ef12c9ac43b2d543e	https://archive.ubuntu.com/ubuntu/dists/resolute/main/binary-amd64/Packages.gz
+libssl3t64	3.0.13-0ubuntu3.16	https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl3t64_3.0.13-0ubuntu3.16_amd64.deb	219f43b1cd836a4da550938db5fda93160d269d39a4edcf1f1ce698a470db797	https://archive.ubuntu.com/ubuntu/dists/noble-updates/main/binary-amd64/Packages.gz
+libmbedcrypto16	3.6.7-3	https://deb.debian.org/debian/pool/main/m/mbedtls/libmbedcrypto16_3.6.7-3_amd64.deb	8bf8c2e38898ccd5b0cbf6294a8a790fe6989045fb3d8c03fa090d993279b503	https://deb.debian.org/debian/dists/sid/main/binary-amd64/Packages.xz

@@ -1,0 +1,34 @@
+{
+  "model": "checkpoints/reanalysis_v2_balanced_batches_v1/best",
+  "tokenizer": "checkpoints/full_1e",
+  "device": "cuda",
+  "max_length": 512,
+  "normalization": "none",
+  "threshold_source": "train.json F1-maximizing threshold",
+  "train_calibration": {
+    "threshold": 0.5543486475944519,
+    "pairs": 660,
+    "positive_pairs": 330,
+    "negative_pairs": 330,
+    "true_positive": 321,
+    "false_positive": 24,
+    "false_negative": 9,
+    "true_negative": 306,
+    "precision": 0.9304347826086956,
+    "recall": 0.9727272727272728,
+    "f1": 0.9511111111111111
+  },
+  "evaluation": {
+    "threshold": 0.5543486475944519,
+    "pairs": 660,
+    "positive_pairs": 330,
+    "negative_pairs": 330,
+    "true_positive": 321,
+    "false_positive": 24,
+    "false_negative": 9,
+    "true_negative": 306,
+    "precision": 0.9304347826086956,
+    "recall": 0.9727272727272728,
+    "f1": 0.9511111111111111
+  }
+}

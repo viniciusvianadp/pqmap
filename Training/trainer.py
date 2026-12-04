@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import logging
+import random
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
 import torch
+import numpy as np
 from torch.amp import GradScaler, autocast
 from tqdm import tqdm
 import pytorch_warmup as warmup
@@ -28,11 +30,13 @@ class TrainingConfig:
     lr: float = 1e-5
     train_size: Optional[int] = None
     eval_size: Optional[int] = 30000
-    warmup_steps: int = 2000
+    warmup_steps: int = 10
     logging_step: int = 1000
-    eval_steps: int = 50000
+    eval_steps: int = 25
     save_steps: Optional[int] = None
     drop_last: bool = True
+    balanced_label_batches: bool = False
+    seed: int = 20261129
 
 
 def evaluate(model: torch.nn.Module, eval_loader: torch.utils.data.DataLoader, device: torch.device) -> float:
@@ -66,24 +70,39 @@ def evaluate(model: torch.nn.Module, eval_loader: torch.utils.data.DataLoader, d
 
 
 def train_loop(cfg: TrainingConfig, device: torch.device) -> None:
+    random.seed(cfg.seed)
+    np.random.seed(cfg.seed)
+    torch.manual_seed(cfg.seed)
+    if device.type == "cuda":
+        torch.cuda.manual_seed_all(cfg.seed)
+
     model = build_model(cfg.model_path, device)
 
     log.info("Trainer: Loading evaluation datasets...")
     eval_loader = build_pair_loader(cfg.eval_ds, batch_size=cfg.eval_batch_size, shuffle=False, size=cfg.eval_size)
 
     log.info("Trainer: Loading training datasets...")
-    train_loader = build_pair_loader(cfg.train_ds, batch_size=cfg.batch_size, shuffle=True, size=cfg.train_size, drop_last=cfg.drop_last)
+    train_loader = build_pair_loader(
+        cfg.train_ds, batch_size=cfg.batch_size, shuffle=not cfg.balanced_label_batches,
+        size=cfg.train_size, drop_last=cfg.drop_last,
+        balanced_labels=cfg.balanced_label_batches, seed=cfg.seed,
+    )
+    if cfg.balanced_label_batches:
+        log.info("Trainer: Using balanced positive/negative batches (seed %s)", cfg.seed)
 
     loss_fn = CoSENTLoss()
     num_steps = len(train_loader) * cfg.num_epochs
     save_steps = cfg.save_steps or max(1, int(num_steps / 16))
 
-    optimizer = torch.optim.AdamW(model.parameters(), lr=cfg.lr)
+    # The foreach implementation allocates large temporary tensor lists during
+    # optimizer updates. Disabling it reduces peak memory on Colab T4 GPUs.
+    optimizer = torch.optim.AdamW(model.parameters(), lr=cfg.lr, foreach=False)
     lr_scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=num_steps)
     warmup_scheduler = warmup.LinearWarmup(optimizer, cfg.warmup_steps)
     scaler = GradScaler(enabled=(device.type == "cuda"))
 
     global_step = 0
+    last_eval_step = 0
     best_eval = float("inf")
     best_path = None
 
@@ -99,8 +118,9 @@ def train_loop(cfg: TrainingConfig, device: torch.device) -> None:
             with autocast(device_type=device.type, enabled=(device.type == "cuda")):
                 output = model(input_ids=input_ids, attention_mask=attention_mask)
                 embeddings = normalize_embeddings(mean_pooling(output, attention_mask))
-                embeddings1 = embeddings[:cfg.batch_size]
-                embeddings2 = embeddings[cfg.batch_size:]
+                batch_size = input_ids1.shape[0]
+                embeddings1 = embeddings[:batch_size]
+                embeddings2 = embeddings[batch_size:]
                 sims = torch.cosine_similarity(embeddings1, embeddings2)
                 loss = loss_fn(sims, labels.to(device))
             scaler.scale(loss).backward()
@@ -114,7 +134,7 @@ def train_loop(cfg: TrainingConfig, device: torch.device) -> None:
             if global_step % cfg.logging_step == 0:
                 log.info(f"Trainer: Step {global_step}/{num_steps}, Loss: {total_loss/cfg.logging_step:.6f}")
                 total_loss = 0.0
-            if global_step % cfg.eval_steps == 1:
+            if global_step % cfg.eval_steps == 0:
                 eval_loss = evaluate(model, eval_loader, device)
                 log.info(f"Trainer: Loss on evaluation set: {eval_loss:.6f}")
                 if eval_loss < best_eval:
@@ -122,10 +142,20 @@ def train_loop(cfg: TrainingConfig, device: torch.device) -> None:
                     best_path = Path(cfg.output_dir) / "best"
                     best_path.mkdir(parents=True, exist_ok=True)
                     model.save_pretrained(best_path)
+                last_eval_step = global_step
             if global_step % save_steps == 0:
                 save_path = Path(cfg.output_dir) / f"checkpoint_step{global_step}"
                 save_path.mkdir(parents=True, exist_ok=True)
                 model.save_pretrained(save_path)
+
+    if global_step and last_eval_step != global_step:
+        eval_loss = evaluate(model, eval_loader, device)
+        log.info(f"Trainer: Final evaluation loss: {eval_loss:.6f}")
+        if eval_loss < best_eval:
+            best_eval = eval_loss
+            best_path = Path(cfg.output_dir) / "best"
+            best_path.mkdir(parents=True, exist_ok=True)
+            model.save_pretrained(best_path)
 
     final_path = Path(cfg.output_dir) / "final"
     final_path.mkdir(parents=True, exist_ok=True)

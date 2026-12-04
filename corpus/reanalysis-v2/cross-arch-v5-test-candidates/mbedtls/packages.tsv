@@ -1,0 +1,4 @@
+url	archive_sha256	binary	binary_sha256
+https://deb.debian.org/debian/pool/main/m/mbedtls/libmbedcrypto16_3.6.6-0.1~deb13u1_amd64.deb	b38baf2ecaca7b28b3005d34b8108ee9b17681426b20662813995e939aea6dfa	inputs/libmbedcrypto16_3.6.6-0.1~deb13u1_amd64/libmbedcrypto.so.3.6.6	d0fa156bfb6e7cd2d0ea0f8c164dfe50815b128fc4def6c44aa8a2f5d6ec85ef
+https://deb.debian.org/debian/pool/main/m/mbedtls/libmbedcrypto7_2.28.3-1_amd64.deb	af3295f80abf7e6ba2cba419134e29bde04192bf3614622ee53ce49de8d02abe	inputs/libmbedcrypto7_2.28.3-1_amd64/libmbedcrypto.so.2.28.3	c04f91fdb172e17ddb21c9e0b75c04cb4f802bdfc40bb65484550746cd0019a8
+https://deb.debian.org/debian/pool/main/m/mbedtls/libmbedcrypto7_2.28.3-1_arm64.deb	018c421355f3fbbf11a5132a2d5e3b2c2f6b057ead517002da5547be2817a731	inputs/libmbedcrypto7_2.28.3-1_arm64/libmbedcrypto.so.2.28.3	26474dbfbfe62fdc403ed9143c0767b3b3eb79cd643e72c7f4acbb0a0dd5575e

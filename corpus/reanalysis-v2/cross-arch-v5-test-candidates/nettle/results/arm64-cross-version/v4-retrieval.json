@@ -1,0 +1,39 @@
+{
+  "model": "checkpoints/reanalysis_v4_multibuild_balanced_1ep_retry/best",
+  "tokenizer": "checkpoints/full_1e",
+  "device": "cuda",
+  "max_length": 512,
+  "normalization": "none",
+  "tie_policy": "Uniform ordering within exact score ties for recall and MRR. Display order uses endpoint ID.",
+  "candidate_policy": "all eligible endpoints in the positive pair's reference binary and component",
+  "queries": 227,
+  "candidate_count_range": [
+    263,
+    263
+  ],
+  "overall": {
+    "queries": 227,
+    "mrr": 0.8613689546121576,
+    "recall@1": 0.7874449339207048,
+    "recall@5": 0.9647577092511013,
+    "recall@10": 0.9823788546255506
+  },
+  "by_family": {
+    "nettle": {
+      "queries": 227,
+      "mrr": 0.8613689546121576,
+      "recall@1": 0.7874449339207048,
+      "recall@5": 0.9647577092511013,
+      "recall@10": 0.9823788546255506
+    }
+  },
+  "config": {
+    "k_values": [
+      1,
+      5,
+      10
+    ],
+    "dataset": "corpus/reanalysis-v2/cross-arch-v5-test-candidates/nettle/arm64-cross-version",
+    "pairs_file": "corpus/reanalysis-v2/cross-arch-v5-test-candidates/nettle/arm64-cross-version/eval_pairs.jsonl"
+  }
+}

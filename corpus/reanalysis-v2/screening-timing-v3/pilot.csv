@@ -1,0 +1,3 @@
+binary,repetition,phase,binary_sha256,exported_functions,eligible_functions,embedded_functions,returned_candidates,analysis_and_export,query_embedding_including_model_load,retrieval,end_to_end,run_directory
+dh-exchange,1,pilot,45595d65576bc975f8bd057765d12cb388c12f16ec6abb1efec08f8af54b9567,26,26,26,3,6.7347229680017335,64.2255346109996,0.0006401280006684829,74.24380100399867,pilot/dh-exchange/01/attempt-01
+nettle,1,pilot,63f8ec7a41906ad65a800d27294cdbb34bf6c709252a575ed513a3c048d71019,755,755,755,10,18.690471036999952,1887.2665109370027,0.016205324995098636,1909.3267307439964,pilot/nettle/01/attempt-01

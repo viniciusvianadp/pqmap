@@ -1,0 +1,23 @@
+{
+  "model": "checkpoints/reanalysis_v4_multibuild_balanced_1ep_retry/best",
+  "tokenizer": "checkpoints/full_1e",
+  "device": "cuda",
+  "max_length": 512,
+  "normalization": "none",
+  "threshold_source": "user-provided threshold",
+  "train_calibration": null,
+  "evaluation_file": "corpus/reanalysis-v2/cross-arch-v5-test-candidates/mbedtls/arm64-cross-version/eval.json",
+  "evaluation": {
+    "threshold": 0.787136971950531,
+    "pairs": 66,
+    "positive_pairs": 33,
+    "negative_pairs": 33,
+    "true_positive": 23,
+    "false_positive": 3,
+    "false_negative": 10,
+    "true_negative": 30,
+    "precision": 0.8846153846153846,
+    "recall": 0.696969696969697,
+    "f1": 0.7796610169491526
+  }
+}

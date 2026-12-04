@@ -1,0 +1,23 @@
+{
+  "model": "checkpoints/pq_v5_noname_balanced/best",
+  "tokenizer": "checkpoints/full_1e",
+  "device": "cuda",
+  "max_length": 512,
+  "normalization": "none",
+  "threshold_source": "user-provided threshold",
+  "train_calibration": null,
+  "evaluation_file": "corpus/reanalysis-v2/cross-arch-v5-test-candidates/nettle/amd64-cross-version/eval.json",
+  "evaluation": {
+    "threshold": 0.727922797203064,
+    "pairs": 454,
+    "positive_pairs": 227,
+    "negative_pairs": 227,
+    "true_positive": 227,
+    "false_positive": 79,
+    "false_negative": 0,
+    "true_negative": 148,
+    "precision": 0.7418300653594772,
+    "recall": 1.0,
+    "f1": 0.851782363977486
+  }
+}

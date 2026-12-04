@@ -1,0 +1,54 @@
+{
+  "endpoint_catalog_sha256": "7387c5670315f7aa11f28aeea60f807bd381a98137b09f6915ff2cbe23c9cb8a",
+  "inputs": {
+    "pairs-multibuild-v4/manifest.json": "3cd7578bb6ef68326441a956b481e53e83e3d5b3a89cf7b515e368ada4c7a39d",
+    "pairs-multibuild-v4/endpoints.jsonl": "59b40466bf87ba4301ba354eb6c5be9a2203e37e07f9cab3ad574634910aec97",
+    "cross-arch-v5-test-candidates/reserved-identities.json": "8af141519fac44d0bbe43006d50dd2598be0ad1850b21f194b695e39e8fba442",
+    "cross-arch-v5-test-candidates/packages.tsv": "35722a852f4b9a6b93341ad5d19530b62278c8c782871d113981a2e8b4c80506",
+    "pairs-multibuild-v4/train_pairs.jsonl": "55877af9f195b7fbdc217dce4c66545fe99fa5771392ab3fb7d0f126abf78e20",
+    "pairs-multibuild-v4/validation_pairs.jsonl": "0a09145460b31f09d01dceda5d54c29256a9fbe7f82bbbffcecf62d3a8497d8d",
+    "pairs-multibuild-v4/blind_test_pairs.jsonl": "25278dba67d495ad65d9f4914276ebb293058be3b4753bc68191182b9a5e9579",
+    "build_cross_arch_v5_training.py": "1cc87a0604c8b0b6d181b5966561b179bcabd19611be73d0836868ffd92edbee",
+    "build_cross_arch_mbedtls.py": "1a019201a9adf0bb2fa11f87c7a253e2f42490fe593ad67896fc598ea5e07b8e",
+    "cross-arch-mbedtls/packages.tsv": "75e7aa1270f879e04989ada8f9137350922e5d535cd5c253f0b74a676f1caf40",
+    "cross-arch-mbedtls/exports/libmbedcrypto16_3.6.6-0.1~deb13u1_amd64.json": "0a8a40b0bfe8369bf3b05039de5ac1514ac45ffdca0d4f6dd5957e1d8c2513ba",
+    "cross-arch-mbedtls/exports/libmbedcrypto16_3.6.6-0.1~deb13u1_arm64.json": "448155cd5f111c278a26eb19855fee1d63287352c76b2e7ce0340ca3942cd893",
+    "cross-arch-mbedtls/exports/libmbedcrypto16_3.6.7-3_amd64.json": "65822e18c9b1e47143c86b986c7e23d39a085d215067194d3973a12fff7d4c03",
+    "cross-arch-mbedtls/exports/libmbedcrypto16_3.6.7-3_arm64.json": "b7ad9f3c10210c7dfa369176cc5dff9a931bfed6a15ff33f880d90dcbce36baf",
+    "cross-arch-nettle/packages.tsv": "27ccf30187e7ff5af0b7a3595f0e3d9a47d0cb97206f5bb48aab117cde460d14",
+    "cross-arch-nettle/exports/libnettle8_3.8.1-2_amd64.json": "23cce840a055ac04b99789dc2c806f255bf841930f11740e6e523dc701ffe097",
+    "cross-arch-nettle/exports/libnettle8_3.8.1-2_arm64.json": "0e903663393c9fb92acbbb3dc2e90f666c648ddc4e4ddd9d544abf24464031a0",
+    "cross-arch-nettle/exports/libnettle8t64_3.10.1-1_amd64.json": "a9fbef6832b10b49c419047d68de0d6ea0d44fcd12e55920b7fa5cb4be86b58f",
+    "cross-arch-nettle/exports/libnettle8t64_3.10.1-1_arm64.json": "833dd542167f71773fd8f59516e22a9a9e560f4a79f018446165ca384e3f3f84"
+  },
+  "cross_architecture_pairs": 1388,
+  "retained_v4_pairs": 14612,
+  "cross_architecture_pairs_by_component": {
+    "libmbedcrypto": 1048,
+    "libnettle": 340
+  },
+  "excluded_identity_count": 946,
+  "held_out_query_binary_sha256": [
+    "1728ad2116381da96d69d62fdb09d774be4ae6d39187ad741732f100c4426d7a",
+    "26474dbfbfe62fdc403ed9143c0767b3b3eb79cd643e72c7f4acbb0a0dd5575e",
+    "c04f91fdb172e17ddb21c9e0b75c04cb4f802bdfc40bb65484550746cd0019a8",
+    "d810a28b6421d8d55165026781bf22c6d027b187463945dc944018ad4d14e59b"
+  ],
+  "splits": {
+    "train": {
+      "pairs": 16000,
+      "positives": 8000,
+      "pair_jsonl_sha256": "11b83a598e9abf9872d80755249b51fd2a2c56f9ec0620db22783a615493faba"
+    },
+    "validation": {
+      "pairs": 660,
+      "positives": 330,
+      "pair_jsonl_sha256": "0a09145460b31f09d01dceda5d54c29256a9fbe7f82bbbffcecf62d3a8497d8d"
+    },
+    "blind_test": {
+      "pairs": 660,
+      "positives": 330,
+      "pair_jsonl_sha256": "25278dba67d495ad65d9f4914276ebb293058be3b4753bc68191182b9a5e9579"
+    }
+  }
+}

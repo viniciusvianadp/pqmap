@@ -1,0 +1,31 @@
+{
+  "seed": "20261129",
+  "train_positive_cap_per_component": 500,
+  "endpoint_catalog_sha256": "4105e9138c1258fc71bee2b0570faf99229f1319c4b7bbea376f71bffa6217f4",
+  "splits": {
+    "train": {
+      "pairs": 2132,
+      "positives": 1066,
+      "pair_jsonl_sha256": "081df28327055cea9f9a75a884c287ef9cca8c487631d655496bb68466d9f2b6"
+    },
+    "validation": {
+      "pairs": 660,
+      "positives": 330,
+      "pair_jsonl_sha256": "0a09145460b31f09d01dceda5d54c29256a9fbe7f82bbbffcecf62d3a8497d8d"
+    },
+    "blind_test": {
+      "pairs": 660,
+      "positives": 330,
+      "pair_jsonl_sha256": "25278dba67d495ad65d9f4914276ebb293058be3b4753bc68191182b9a5e9579"
+    }
+  },
+  "input_sha256": {
+    "pairs-priority-v2/endpoints.jsonl": "ef8f7777b6c94bc0604e632f3e1d3af093ee1d7e502e37315b5a7786ceebcda8",
+    "pairs-priority-v2/validation_pairs.jsonl": "73dc2c125578c355d4f9f51fad566b1f77d9c273f788d85459b83722c5221bd0",
+    "pairs-priority-v2/build-group-split-manifest.csv": "d3a89a1b480d7815e85a9e4a555a3ac4cf0293fee4d43f96285c930de4db87f3",
+    "ghidra-analysis-fresh-test/address-resolved-endpoints-v2.csv": "19c348c0cd0b2cebfecfbe36e8aa41e1577a960d1aef6c76bb0da87807e4df29",
+    "ghidra-analysis-fresh-test/fresh-test-identity-reservation.csv": "1de04f7848e7424d9cc2d0e02dd656178cf0ab9a1cf5245c436d66a2f12d152a",
+    "ghidra-analysis-fresh-test/analysis-manifest-v2.csv": "e8cea5efbf2f1092f853ddb73ed9e5e1c85739613c6f26c8dd6f7194a5feee8d"
+  },
+  "builder_sha256": "04b43c004d69f8b335e7cacb4b1430c0365250c172d71662198efdecd258d096"
+}

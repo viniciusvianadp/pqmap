@@ -1,0 +1,29 @@
+{
+  "reference": "libmbedcrypto16_3.6.6-0.1~deb13u1_amd64",
+  "conditions": {
+    "amd64-cross-version": "libmbedcrypto7_2.28.3-1_amd64",
+    "arm64-cross-version": "libmbedcrypto7_2.28.3-1_arm64"
+  },
+  "shared_identities": 109,
+  "queries": 33,
+  "gallery_size": 166,
+  "v4_unseen_identity_policy": "exclude both training pair endpoints",
+  "reference_binary_seen_in_v4": true,
+  "v4_training_pairs_sha256": "55877af9f195b7fbdc217dce4c66545fe99fa5771392ab3fb7d0f126abf78e20",
+  "export_sha256": {
+    "libmbedcrypto16_3.6.6-0.1~deb13u1_amd64": "0a8a40b0bfe8369bf3b05039de5ac1514ac45ffdca0d4f6dd5957e1d8c2513ba",
+    "libmbedcrypto7_2.28.3-1_amd64": "de40a8237a8cf4b6eb62270810d0502749ef38554bf0a9a33e9001c2b75e0683",
+    "libmbedcrypto7_2.28.3-1_arm64": "88ebf5a1c9b96d664bf0ddf08576a20598ff7bdf7442277aeac5cedb94af2a10"
+  },
+  "output_sha256": {
+    "amd64-cross-version/endpoints.jsonl": "b1871da730d04d4ee8da7c8efd5cf9684b927688896e357e2b4a882c1a3b653f",
+    "amd64-cross-version/eval.json": "b7e9d6b2e600098b16eb9dcf0f0c482144a14ac2b030faf4eb00e8175751bdd4",
+    "amd64-cross-version/eval_pairs.jsonl": "64411d7e0a5532c4466f54474f4470819ff68205df5dcadbfbd82a32f8a2d7f1",
+    "amd64-cross-version/functions.json": "ce95cc69d70976a8d39bf94f3a1d422c853a6fcdc5608507b0653561b1ac3290",
+    "arm64-cross-version/endpoints.jsonl": "a269fe90daf687de82030dc05cbf42f1960489087d70072ba962c7fd5588a7a3",
+    "arm64-cross-version/eval.json": "41e399822ed33d3d8fe2ce2ff15239fb5c8fd346cadac231725f8d40e9ad700f",
+    "arm64-cross-version/eval_pairs.jsonl": "2815dfac85305a1cd277668c3c2551053c9d7a8834b32139826eead8368c4fe4",
+    "arm64-cross-version/functions.json": "9d5b22de87305075a78eda0b3beec7890eb74a4ae999f9879628d0126b296c39"
+  },
+  "query_identities_seen_in_prior_pilot": 33
+}

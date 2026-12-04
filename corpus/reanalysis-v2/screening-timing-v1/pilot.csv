@@ -1,0 +1,2 @@
+binary,repetition,phase,binary_sha256,exported_functions,eligible_functions,embedded_functions,returned_candidates,analysis_and_export,query_embedding_including_model_load,retrieval,end_to_end,run_directory
+dh-exchange,1,pilot,45595d65576bc975f8bd057765d12cb388c12f16ec6abb1efec08f8af54b9567,26,26,26,3,6.468479979004769,60.517252248006116,0.0006647899936069734,70.12736746299925,pilot/dh-exchange/01/attempt-01

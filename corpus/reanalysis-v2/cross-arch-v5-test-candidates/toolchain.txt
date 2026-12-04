@@ -1,0 +1,13 @@
+application.build.date=2026-Nov-10 2135 GMT
+application.version=12.2
+application.release.name=DEV
+openjdk version "27.0.1.1" 2026-11-17
+OpenJDK Runtime Environment (build 27.0.1.1)
+OpenJDK 64-Bit Server VM (build 27.0.1.1, mixed mode, sharing)
+Ghidra headless default import and analysis with ExportPseudo.java; JVM ActiveProcessorCount=2
+82a09c9aa46078060f092651a69442285d50992f5025b6f8f667c697143dadbd  pqmap/Analyzer/GhidraAnalyzer.py
+edd611f8d84b85074de0c328665758f34e99c2f4c74be90c4d582c33cad2cf43  pqmap/Analyzer/ExportPseudo.java
+1a019201a9adf0bb2fa11f87c7a253e2f42490fe593ad67896fc598ea5e07b8e  corpus/reanalysis-v2/build_cross_arch_mbedtls.py
+c56131c0e49741c9066b965ab49bcea35218d0bf7174b2421f10c1be2c704aed  corpus/reanalysis-v2/build_cross_arch_v5_test.py
+09dc7d0ed448b563df3a0f66de6022aabf37f9649433bb73623c9286ab5ed4ac  pqmap/Evaluation/evaluate_function_pairs.py
+8979c9c55b66f45d9257735691a7c22df4d48dc997e6713baaa0b754460b2467  pqmap/Evaluation/evaluate_version_retrieval.py

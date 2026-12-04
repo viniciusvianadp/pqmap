@@ -45,3 +45,26 @@ commands.md
 *_temp_notes.py
 *_constr.py
 
+
+# Thesis release: reviewed manifests, audits, and run records
+!/corpus/reanalysis-v2/ghidra-analysis-*/
+!/corpus/reanalysis-v2/reproduction-record/*/training.log
+
+# Thesis release: bulk artifacts to distribute separately
+/corpus/**/symbol-mapping*.csv
+/corpus/**/address-match-details*.csv
+/corpus/**/address-resolved-endpoints*.csv
+/corpus/**/endpoints.jsonl
+/corpus/**/exports/
+/corpus/**/inputs/
+/corpus/**/packages/
+/corpus/**/extracted/
+/corpus/**/*.deb
+/corpus/**/*.rpm
+/corpus/**/*.so
+/corpus/**/*.so.*
+/corpus/**/*.safetensors
+/corpus/**/*.zip
+
+# Small frozen evaluation catalogs are part of the thesis release.
+!/corpus/reanalysis-v2/cross-arch-v5-test-candidates/*/*/endpoints.jsonl

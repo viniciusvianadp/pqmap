@@ -1,0 +1,4 @@
+url	archive_sha256	binary	binary_sha256
+https://deb.debian.org/debian/pool/main/n/nettle/libnettle8_3.8.1-2_amd64.deb	45922e6e289ffd92f0f92d2bb9159e84236ff202d552a461bf10e5335b3f0261	inputs/libnettle8_3.8.1-2_amd64/libnettle.so.8.6	63f8ec7a41906ad65a800d27294cdbb34bf6c709252a575ed513a3c048d71019
+https://deb.debian.org/debian/pool/main/n/nettle/libnettle8_3.7.3-1_amd64.deb	e4f8ec31ed14518b241eb7b423ad5ed3f4a4e8ac50aae72c9fd475c569582764	inputs/libnettle8_3.7.3-1_amd64/libnettle.so.8.4	1728ad2116381da96d69d62fdb09d774be4ae6d39187ad741732f100c4426d7a
+https://deb.debian.org/debian/pool/main/n/nettle/libnettle8_3.7.3-1_arm64.deb	5061c931f95dc7277d95fc58bce7c17b1a95c6aa9a9aac781784f3b3dc909047	inputs/libnettle8_3.7.3-1_arm64/libnettle.so.8.4	d810a28b6421d8d55165026781bf22c6d027b187463945dc944018ad4d14e59b
