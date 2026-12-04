@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--checkpoint", choices=("original", "expanded", "both"), default="both")
     parser.add_argument("--expanded-model", type=Path, default=Path("checkpoints/reanalysis_v3_expanded_balanced/best"))
     parser.add_argument("--run-record", type=Path)
+    parser.add_argument("--output-dir", type=Path, help="Write replay results outside the archived dataset")
     args = parser.parse_args()
     dataset = args.dataset
     tokenizer = "checkpoints/full_1e"
@@ -28,7 +29,18 @@ def main():
     }
     if args.checkpoint != "both":
         checkpoints = {args.checkpoint: checkpoints[args.checkpoint]}
-    subprocess.run(["sha256sum", "--check", str(record.parent / "parent-and-tokenizer.sha256")], check=True)
+    input_hashes = (record.parent / "parent-and-tokenizer.sha256").read_text().splitlines()
+    # The full_1e model weights are unused when this directory is used as a tokenizer.
+    required_hashes = [
+        line for line in input_hashes
+        if not line.endswith("  checkpoints/full_1e/model.safetensors")
+    ]
+    subprocess.run(
+        ["sha256sum", "--check", "-"],
+        input="\n".join(required_hashes) + "\n",
+        text=True,
+        check=True,
+    )
     if "expanded" in checkpoints:
         subprocess.run(["sha256sum", "--check", str(record / "best-checkpoint.sha256")], check=True)
     manifest = json.loads((dataset / "manifest.json").read_text())
@@ -41,8 +53,8 @@ def main():
         if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             raise SystemExit(f"Frozen dataset checksum mismatch: {path}")
 
-    results = dataset / "results"
-    if args.split == "validation":
+    results = args.output_dir or dataset / "results"
+    if args.output_dir is None and args.split == "validation":
         results /= "validation"
     results.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="expanded-v3-") as directory:
