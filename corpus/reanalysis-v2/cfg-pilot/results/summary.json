@@ -1,0 +1,119 @@
+{
+  "validation_queries": 98,
+  "excluded_validation_queries": 34,
+  "validation_sweep": {
+    "block_count": [
+      {
+        "weight": 0.0,
+        "recall@1": 0.8558673469387755,
+        "mrr": 0.9026679421768707
+      },
+      {
+        "weight": 0.01,
+        "recall@1": 0.8558673469387755,
+        "mrr": 0.9021010487528345
+      },
+      {
+        "weight": 0.025,
+        "recall@1": 0.8558673469387755,
+        "mrr": 0.9022427721088435
+      },
+      {
+        "weight": 0.05,
+        "recall@1": 0.8558673469387755,
+        "mrr": 0.9022427721088435
+      },
+      {
+        "weight": 0.1,
+        "recall@1": 0.8558673469387755,
+        "mrr": 0.9022427721088435
+      },
+      {
+        "weight": 0.2,
+        "recall@1": 0.8558673469387755,
+        "mrr": 0.9035182823129252
+      }
+    ],
+    "cfg": [
+      {
+        "weight": 0.0,
+        "recall@1": 0.8558673469387755,
+        "mrr": 0.9026679421768707
+      },
+      {
+        "weight": 0.01,
+        "recall@1": 0.8558673469387755,
+        "mrr": 0.9024249878522838
+      },
+      {
+        "weight": 0.025,
+        "recall@1": 0.8558673469387755,
+        "mrr": 0.9021010487528345
+      },
+      {
+        "weight": 0.05,
+        "recall@1": 0.8660714285714286,
+        "mrr": 0.9073448129251701
+      },
+      {
+        "weight": 0.1,
+        "recall@1": 0.8660714285714286,
+        "mrr": 0.9073448129251701
+      },
+      {
+        "weight": 0.2,
+        "recall@1": 0.8660714285714286,
+        "mrr": 0.9086203231292517
+      }
+    ]
+  },
+  "selected_weights": {
+    "block_count": 0.2,
+    "cfg": 0.2
+  },
+  "test": {
+    "amd64-cross-version": {
+      "queries": 227,
+      "pseudocode": {
+        "recall@1": 0.8579295154185022,
+        "mrr": 0.9107765032324504
+      },
+      "block_count": {
+        "recall@1": 0.8623348017621145,
+        "mrr": 0.9130681420879658,
+        "improved_top1_queries": 1,
+        "worsened_top1_queries": 0
+      },
+      "cfg": {
+        "recall@1": 0.8579295154185022,
+        "mrr": 0.9109266834487099,
+        "improved_top1_queries": 0,
+        "worsened_top1_queries": 0
+      }
+    },
+    "arm64-cross-version": {
+      "queries": 227,
+      "pseudocode": {
+        "recall@1": 0.8094713656387665,
+        "mrr": 0.8759091068011773
+      },
+      "block_count": {
+        "recall@1": 0.8094713656387665,
+        "mrr": 0.8772314873085798,
+        "improved_top1_queries": 1,
+        "worsened_top1_queries": 1
+      },
+      "cfg": {
+        "recall@1": 0.8050660792951542,
+        "mrr": 0.8749274526256905,
+        "improved_top1_queries": 0,
+        "worsened_top1_queries": 1
+      }
+    }
+  },
+  "score_sha256": {
+    "validation": "e021b484d39bdd96aaa6e4f0ee7ddaf5d2aa0ee68d5ee4d21e4519e4121d2de8",
+    "amd64-cross-version": "26bc1c3adbabef5e67a1cecaa199050c807914d565fe061f259c6e78ca06feeb",
+    "arm64-cross-version": "a215446af7b807269b7a404ed8c2e7f43eee710abc01a1f9a39ad813efafb79e"
+  }
+}
