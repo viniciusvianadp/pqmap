@@ -1,0 +1,15 @@
+{
+  "binary": "nettle",
+  "repetition": 1,
+  "phase": "pilot",
+  "binary_sha256": "63f8ec7a41906ad65a800d27294cdbb34bf6c709252a575ed513a3c048d71019",
+  "exported_functions": 755,
+  "eligible_functions": 755,
+  "embedded_functions": 755,
+  "returned_candidates": 10,
+  "analysis_and_export": 17.802107571999954,
+  "query_embedding_including_model_load": 1830.676338868,
+  "retrieval": 0.014137961999949766,
+  "end_to_end": 1851.757569194,
+  "run_directory": "pilot/nettle/01/attempt-01"
+}

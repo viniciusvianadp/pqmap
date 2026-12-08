@@ -1,0 +1,15 @@
+{
+  "binary": "dh-embedded",
+  "repetition": 3,
+  "phase": "measured",
+  "binary_sha256": "0adbb20cc4a546e7faddf24d59998828ad7be4a7b139c02ee93bf4f8267304bc",
+  "exported_functions": 62,
+  "eligible_functions": 62,
+  "embedded_functions": 62,
+  "returned_candidates": 10,
+  "analysis_and_export": 7.163418118987465,
+  "query_embedding_including_model_load": 148.2219783840119,
+  "retrieval": 0.0008610549848526716,
+  "end_to_end": 158.66119059102493,
+  "run_directory": "measured/dh-embedded/03/attempt-01"
+}

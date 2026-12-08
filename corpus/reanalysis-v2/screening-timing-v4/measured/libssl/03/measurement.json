@@ -1,0 +1,15 @@
+{
+  "binary": "libssl",
+  "repetition": 3,
+  "phase": "measured",
+  "binary_sha256": "cab3f5b0a1febd4a80db5319f3bca4a9378c797dc6e5dc8bce36a575eaa77e78",
+  "exported_functions": 2159,
+  "eligible_functions": 2159,
+  "embedded_functions": 2159,
+  "returned_candidates": 10,
+  "analysis_and_export": 37.52984604300582,
+  "query_embedding_including_model_load": 5106.317151964002,
+  "retrieval": 0.023232448002090678,
+  "end_to_end": 5147.15271471499,
+  "run_directory": "measured/libssl/03/attempt-01"
+}

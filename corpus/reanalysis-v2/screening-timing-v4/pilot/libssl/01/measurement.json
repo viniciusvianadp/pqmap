@@ -1,0 +1,15 @@
+{
+  "binary": "libssl",
+  "repetition": 1,
+  "phase": "pilot",
+  "binary_sha256": "cab3f5b0a1febd4a80db5319f3bca4a9378c797dc6e5dc8bce36a575eaa77e78",
+  "exported_functions": 2159,
+  "eligible_functions": 2159,
+  "embedded_functions": 2159,
+  "returned_candidates": 10,
+  "analysis_and_export": 37.72260568400088,
+  "query_embedding_including_model_load": 5099.848111253006,
+  "retrieval": 0.022232323994103353,
+  "end_to_end": 5140.886575771001,
+  "run_directory": "pilot/libssl/01/attempt-01"
+}

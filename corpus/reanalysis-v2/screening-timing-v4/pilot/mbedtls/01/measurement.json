@@ -1,0 +1,15 @@
+{
+  "binary": "mbedtls",
+  "repetition": 1,
+  "phase": "pilot",
+  "binary_sha256": "cab1055c946ab86f87fbd67af898a9d96cee6497c6ed9085a036a3bab630c297",
+  "exported_functions": 602,
+  "eligible_functions": 602,
+  "embedded_functions": 602,
+  "returned_candidates": 10,
+  "analysis_and_export": 18.658856693000416,
+  "query_embedding_including_model_load": 1421.7039113149985,
+  "retrieval": 0.006712218000757275,
+  "end_to_end": 1443.6638142480006,
+  "run_directory": "pilot/mbedtls/01/attempt-01"
+}

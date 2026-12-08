@@ -1,0 +1,15 @@
+{
+  "binary": "nettle",
+  "repetition": 1,
+  "phase": "measured",
+  "binary_sha256": "63f8ec7a41906ad65a800d27294cdbb34bf6c709252a575ed513a3c048d71019",
+  "exported_functions": 755,
+  "eligible_functions": 755,
+  "embedded_functions": 755,
+  "returned_candidates": 10,
+  "analysis_and_export": 17.868406891997438,
+  "query_embedding_including_model_load": 1784.0176859089988,
+  "retrieval": 0.0145065649994649,
+  "end_to_end": 1805.1656733179989,
+  "run_directory": "measured/nettle/01/attempt-01"
+}

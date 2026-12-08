@@ -1,0 +1,15 @@
+{
+  "binary": "libsodium",
+  "repetition": 1,
+  "phase": "pilot",
+  "binary_sha256": "703b3f766ce3f4a0c6bb67790763ccc87c50c6efa15c6f6559007ee719b6fb5e",
+  "exported_functions": 1013,
+  "eligible_functions": 1013,
+  "embedded_functions": 1013,
+  "returned_candidates": 10,
+  "analysis_and_export": 19.77426500400179,
+  "query_embedding_including_model_load": 2394.445918063997,
+  "retrieval": 0.01780256800702773,
+  "end_to_end": 2417.4922687180006,
+  "run_directory": "pilot/libsodium/01/attempt-02"
+}

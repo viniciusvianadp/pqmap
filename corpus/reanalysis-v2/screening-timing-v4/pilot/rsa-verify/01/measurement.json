@@ -1,0 +1,15 @@
+{
+  "binary": "rsa-verify",
+  "repetition": 1,
+  "phase": "pilot",
+  "binary_sha256": "a0b803d34b3ed3c000cd5b64e4fd65c96c3a37ab3c124b94b22bfabb39ab88c5",
+  "exported_functions": 22,
+  "eligible_functions": 22,
+  "embedded_functions": 22,
+  "returned_candidates": 3,
+  "analysis_and_export": 6.820201104001171,
+  "query_embedding_including_model_load": 53.08732040799805,
+  "retrieval": 0.0005821929989906494,
+  "end_to_end": 63.156736765999085,
+  "run_directory": "pilot/rsa-verify/01/attempt-01"
+}

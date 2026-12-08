@@ -1,0 +1,15 @@
+{
+  "binary": "mbedcrypto",
+  "repetition": 2,
+  "phase": "measured",
+  "binary_sha256": "c04f91fdb172e17ddb21c9e0b75c04cb4f802bdfc40bb65484550746cd0019a8",
+  "exported_functions": 1514,
+  "eligible_functions": 1514,
+  "embedded_functions": 1514,
+  "returned_candidates": 10,
+  "analysis_and_export": 26.300020630995277,
+  "query_embedding_including_model_load": 3576.793031498004,
+  "retrieval": 0.027917180996155366,
+  "end_to_end": 3606.4150106040033,
+  "run_directory": "measured/mbedcrypto/02/attempt-01"
+}

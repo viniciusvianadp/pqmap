@@ -1,0 +1,15 @@
+{
+  "binary": "libsodium",
+  "repetition": 5,
+  "phase": "measured",
+  "binary_sha256": "703b3f766ce3f4a0c6bb67790763ccc87c50c6efa15c6f6559007ee719b6fb5e",
+  "exported_functions": 1013,
+  "eligible_functions": 1013,
+  "embedded_functions": 1013,
+  "returned_candidates": 10,
+  "analysis_and_export": 22.515443044016138,
+  "query_embedding_including_model_load": 2504.1805122430087,
+  "retrieval": 0.021925940993241966,
+  "end_to_end": 2530.54693318301,
+  "run_directory": "measured/libsodium/05/attempt-01"
+}

@@ -1,0 +1,15 @@
+{
+  "binary": "libgcrypt",
+  "repetition": 1,
+  "phase": "pilot",
+  "binary_sha256": "14d0ad938ee07d31ad774567059ac3bb1139e692c6ad21a1450785e880eeb1e8",
+  "exported_functions": 1338,
+  "eligible_functions": 1337,
+  "embedded_functions": 1337,
+  "returned_candidates": 10,
+  "analysis_and_export": 48.13069745699613,
+  "query_embedding_including_model_load": 3157.2403704690005,
+  "retrieval": 0.02258847199846059,
+  "end_to_end": 3208.6816819629967,
+  "run_directory": "pilot/libgcrypt/01/attempt-01"
+}

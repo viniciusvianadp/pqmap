@@ -1,0 +1,15 @@
+{
+  "binary": "hogweed",
+  "repetition": 4,
+  "phase": "measured",
+  "binary_sha256": "480675ed8d58f9266ced954eb746c74a6c4ae3479bf5dccbcbc56ff0c814b9e4",
+  "exported_functions": 642,
+  "eligible_functions": 642,
+  "embedded_functions": 642,
+  "returned_candidates": 10,
+  "analysis_and_export": 12.772123358008685,
+  "query_embedding_including_model_load": 1516.265540093009,
+  "retrieval": 0.009094008011743426,
+  "end_to_end": 1532.3781483100029,
+  "run_directory": "measured/hogweed/04/attempt-01"
+}

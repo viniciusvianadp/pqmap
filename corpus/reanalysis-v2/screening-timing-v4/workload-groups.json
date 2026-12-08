@@ -1,0 +1,14 @@
+{
+  "rsa-verify": "small",
+  "dh-exchange": "small",
+  "dh-embedded": "small",
+  "mbedx509": "small",
+  "mbedtls": "medium",
+  "hogweed": "medium",
+  "nettle": "medium",
+  "libsodium": "medium",
+  "libgcrypt": "large",
+  "mbedcrypto": "large",
+  "libssl": "large",
+  "libcrypto": "large"
+}

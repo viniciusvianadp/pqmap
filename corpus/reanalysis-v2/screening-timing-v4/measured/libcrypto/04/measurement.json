@@ -1,0 +1,15 @@
+{
+  "binary": "libcrypto",
+  "repetition": 4,
+  "phase": "measured",
+  "binary_sha256": "aa01e614af634bc7c8b678c9250b5c4f613c61989bacf0a5d6aed6570e7dcabd",
+  "exported_functions": 10749,
+  "eligible_functions": 10749,
+  "embedded_functions": 10749,
+  "returned_candidates": 10,
+  "analysis_and_export": 181.26530355398427,
+  "query_embedding_including_model_load": 26679.013272248005,
+  "retrieval": 0.24938923798617907,
+  "end_to_end": 26864.426178746013,
+  "run_directory": "measured/libcrypto/04/attempt-01"
+}

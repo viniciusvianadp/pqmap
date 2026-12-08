@@ -1,0 +1,106 @@
+{
+  "binaries": {
+    "dh-exchange": {
+      "path": "/home/vinicius/Documents/poli/tcc/corpus/reanalysis-v2/demo-fixtures/dh_exchange",
+      "bytes": 16280,
+      "sha256": "45595d65576bc975f8bd057765d12cb388c12f16ec6abb1efec08f8af54b9567"
+    },
+    "rsa-verify": {
+      "path": "/home/vinicius/Documents/poli/tcc/corpus/reanalysis-v2/demo-fixtures/rsa_verify",
+      "bytes": 16152,
+      "sha256": "a0b803d34b3ed3c000cd5b64e4fd65c96c3a37ab3c124b94b22bfabb39ab88c5"
+    },
+    "dh-embedded": {
+      "path": "/home/vinicius/Documents/poli/tcc/corpus/reanalysis-v2/demo-fixtures/dh_embedded.so",
+      "bytes": 25768,
+      "sha256": "0adbb20cc4a546e7faddf24d59998828ad7be4a7b139c02ee93bf4f8267304bc"
+    },
+    "mbedx509": {
+      "path": "/home/vinicius/Documents/poli/tcc/corpus/reanalysis-v2/ghidra-analysis-v2-bookworm/inputs/67de5676f6a8c5bd/libmbedx509.so.2.28.3",
+      "bytes": 133192,
+      "sha256": "67de5676f6a8c5bda93f35ebf21322975d567685394874729cb879c081c7538d"
+    },
+    "mbedtls": {
+      "path": "/home/vinicius/Documents/poli/tcc/corpus/reanalysis-v2/ghidra-analysis-v2-bookworm/inputs/cab1055c946ab86f/libmbedtls.so.2.28.3",
+      "bytes": 202760,
+      "sha256": "cab1055c946ab86f87fbd67af898a9d96cee6497c6ed9085a036a3bab630c297"
+    },
+    "hogweed": {
+      "path": "/home/vinicius/Documents/poli/tcc/corpus/reanalysis-v2/ghidra-analysis-v2-bookworm/inputs/480675ed8d58f926/libhogweed.so.6.6",
+      "bytes": 292856,
+      "sha256": "480675ed8d58f9266ced954eb746c74a6c4ae3479bf5dccbcbc56ff0c814b9e4"
+    },
+    "nettle": {
+      "path": "/home/vinicius/Documents/poli/tcc/corpus/reanalysis-v2/ghidra-analysis-v2-bookworm/inputs/63f8ec7a41906ad6/libnettle.so.8.6",
+      "bytes": 317544,
+      "sha256": "63f8ec7a41906ad65a800d27294cdbb34bf6c709252a575ed513a3c048d71019"
+    },
+    "libsodium": {
+      "path": "/home/vinicius/Documents/poli/tcc/corpus/reanalysis-v1/inputs/debian/bookworm/libsodium-debian-bookworm-x86_64-linux-gnu-libsodium_pseudo/usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0",
+      "bytes": 359112,
+      "sha256": "703b3f766ce3f4a0c6bb67790763ccc87c50c6efa15c6f6559007ee719b6fb5e"
+    },
+    "libssl": {
+      "path": "/home/vinicius/Documents/poli/tcc/corpus/reanalysis-v2/ghidra-analysis-v2-bookworm/inputs/cab3f5b0a1febd4a/libssl.so.3",
+      "bytes": 688160,
+      "sha256": "cab3f5b0a1febd4a80db5319f3bca4a9378c797dc6e5dc8bce36a575eaa77e78"
+    },
+    "mbedcrypto": {
+      "path": "/home/vinicius/Documents/poli/tcc/corpus/reanalysis-v2/ghidra-analysis-v2-bookworm/inputs/c04f91fdb172e17d/libmbedcrypto.so.2.28.3",
+      "bytes": 501808,
+      "sha256": "c04f91fdb172e17ddb21c9e0b75c04cb4f802bdfc40bb65484550746cd0019a8"
+    },
+    "libgcrypt": {
+      "path": "/home/vinicius/Documents/poli/tcc/corpus/reanalysis-v1/inputs/debian/bookworm/libgcrypt-debian-bookworm-x86_64-linux-gnu-libgcrypt_pseudo/usr/lib/x86_64-linux-gnu/libgcrypt.so.20.4.1",
+      "bytes": 1332480,
+      "sha256": "14d0ad938ee07d31ad774567059ac3bb1139e692c6ad21a1450785e880eeb1e8"
+    },
+    "libcrypto": {
+      "path": "/home/vinicius/Documents/poli/tcc/corpus/reanalysis-v2/ghidra-analysis-v2-bookworm/inputs/aa01e614af634bc7/libcrypto.so.3",
+      "bytes": 4742424,
+      "sha256": "aa01e614af634bc7c8b678c9250b5c4f613c61989bacf0a5d6aed6570e7dcabd"
+    }
+  },
+  "gallery": "/home/vinicius/Documents/poli/tcc/corpus/reanalysis-v2/demo-galleries/v5-public-key-plus-dhm-ecdh",
+  "gallery_manifest_sha256": "2a1f4672633300e9fa5a8ce885d4b5c98e8ad63f62a84a0cc24a3dbf15e76983",
+  "gallery_size": 16,
+  "embedding_batch_size": 4,
+  "max_length": 512,
+  "threads": 4,
+  "mode": "whole-binary screening; CPU; fresh CLI and Ghidra workspace",
+  "os_cache": "Normal operating-system cache behavior; no cache flush",
+  "timing_scope": "Subprocess launch to exit, including persisted results and logging",
+  "software": {
+    "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.25.1",
+    "java": "openjdk version \"27.0.1.1\" 2026-11-17\nOpenJDK Runtime Environment (build 27.0.1.1)\nOpenJDK 64-Bit Server VM (build 27.0.1.1, mixed mode, sharing)",
+    "ghidra_properties": "application.revision.ghidra-Ghidra_12.2_build=\napplication.build.date=2026-Nov-10 2135 GMT\napplication.build.date.short=20261110\napplication.name=Ghidra\napplication.version=12.2\napplication.release.name=DEV\napplication.layout.version=3\napplication.gradle.min=9.1\napplication.gradle.max=\napplication.java.min=25\napplication.java.max=\napplication.java.compiler=25\napplication.python.supported=3.15, 3.14, 3.13, 3.12, 3.11, 3.10, 3.9\n",
+    "headless": "/opt/ghidra/support/analyzeHeadless",
+    "headless_sha256": "a59a302c3bf61767fc142bcb594db226529787a15623e72197a4305c789b9970",
+    "source_revision": "c769544dbdfcfb7f3429a53933ee02bb62d96543",
+    "source_sha256": {
+      "Evaluation/screening_timing.py": "3ed697e6e43f71d3fe38fb60c20cd045f44ca2bfc05fb1e6ec7339a3527e00a6",
+      "Inference/__init__.py": "821797ecb99e199ff49f54496c955b8ba7b9b3c7564625318472d5a84a34b1dc",
+      "Inference/broad_discovery.py": "a13353522ad5d67375b0f51734b48c9d77b866183d1fc62a5773b5276092e907",
+      "Inference/build_dataset.py": "8033dd191297c6b21fc371dc0a143cfb4228cc605cb9077e94b2715b068b1993",
+      "Inference/demo.py": "1c72522e692d4eac72039700e4c47f94db3c4e193fefbb0ca1891fa1001fdd39",
+      "Inference/demo_dependency.py": "65474196b9eb1e0a5bf4270e65b67efdbb18ff15eaba12dcd437abc88914fccf",
+      "Inference/demo_web.py": "0949f4ced2bc8d341ddf5be677280b8fcdba4749f89377dba587f52ca6307cde",
+      "Inference/infer_sharded.py": "8fd6f5bc7c7280641dd6db642732ea619d8582f722c8b91d18adde4c820481bf",
+      "Inference/search_embeddings.py": "62c3ceabfea1eeafe6c8abf31d0769815827432fd50c37379e23a1b96c08e7c3",
+      "Analyzer/Analyzer.py": "c13c248aa78d04400d6982d8d36daf9e68421f87260e137051c3caf8e6980c37",
+      "Analyzer/GhidraAnalyzer.py": "761ae5d2b26865b98e2ed47411a90c379d70c9840d53e36a12e2a896c8b52e41",
+      "Analyzer/__init__.py": "43fb8387be677de5281bb5c281cd7a73c1930c4932e2922f0db2a749e80520f2",
+      "Analyzer/ExportCfg.java": "8507e59ace77bf9daeb046cf9d45ccd63e543a804a77dcf57be0b942efd55b72",
+      "Analyzer/ExportPseudo.java": "2e898a72a1d0ce472afea859a5dfcd07b7abe9f59ac9bb84a49fdf95f0962434",
+      "DatasetBuilder/build_pairs.py": "d7bc309c37273722a5f6475ca312610c5ef6986a5db2e2805e74ec2b83e4272b",
+      "Evaluation/evaluate_version_retrieval.py": "6aa5f4bb5a7cc33babd2a65dcb024e10f28a19932676f4cb555d06014a7a6b17"
+    }
+  },
+  "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+  "cpu_models": [
+    "13th Gen Intel(R) Core(TM) i5-1335U"
+  ],
+  "logical_cpus_available": 12
+}

@@ -1,0 +1,15 @@
+{
+  "binary": "mbedtls",
+  "repetition": 2,
+  "phase": "measured",
+  "binary_sha256": "cab1055c946ab86f87fbd67af898a9d96cee6497c6ed9085a036a3bab630c297",
+  "exported_functions": 602,
+  "eligible_functions": 602,
+  "embedded_functions": 602,
+  "returned_candidates": 10,
+  "analysis_and_export": 18.934433706002892,
+  "query_embedding_including_model_load": 1423.2632384530007,
+  "retrieval": 0.006750885004294105,
+  "end_to_end": 1445.4475436110079,
+  "run_directory": "measured/mbedtls/02/attempt-01"
+}

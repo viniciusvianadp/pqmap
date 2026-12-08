@@ -1,0 +1,15 @@
+{
+  "binary": "mbedx509",
+  "repetition": 4,
+  "phase": "measured",
+  "binary_sha256": "67de5676f6a8c5bda93f35ebf21322975d567685394874729cb879c081c7538d",
+  "exported_functions": 295,
+  "eligible_functions": 295,
+  "embedded_functions": 295,
+  "returned_candidates": 10,
+  "analysis_and_export": 12.38735486601945,
+  "query_embedding_including_model_load": 698.6335562329914,
+  "retrieval": 0.003123244008747861,
+  "end_to_end": 714.2865561929939,
+  "run_directory": "measured/mbedx509/04/attempt-01"
+}

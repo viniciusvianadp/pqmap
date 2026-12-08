@@ -1,0 +1,15 @@
+{
+  "binary": "dh-exchange",
+  "repetition": 1,
+  "phase": "pilot",
+  "binary_sha256": "45595d65576bc975f8bd057765d12cb388c12f16ec6abb1efec08f8af54b9567",
+  "exported_functions": 26,
+  "eligible_functions": 26,
+  "embedded_functions": 26,
+  "returned_candidates": 3,
+  "analysis_and_export": 7.264595999999983,
+  "query_embedding_including_model_load": 62.34839915800001,
+  "retrieval": 0.00568903099997442,
+  "end_to_end": 73.30753567300007,
+  "run_directory": "pilot/dh-exchange/01/attempt-01"
+}

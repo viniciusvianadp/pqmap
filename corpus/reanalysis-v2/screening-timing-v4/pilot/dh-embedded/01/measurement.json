@@ -1,0 +1,15 @@
+{
+  "binary": "dh-embedded",
+  "repetition": 1,
+  "phase": "pilot",
+  "binary_sha256": "0adbb20cc4a546e7faddf24d59998828ad7be4a7b139c02ee93bf4f8267304bc",
+  "exported_functions": 62,
+  "eligible_functions": 62,
+  "embedded_functions": 62,
+  "returned_candidates": 10,
+  "analysis_and_export": 7.026088044000062,
+  "query_embedding_including_model_load": 146.30631646999973,
+  "retrieval": 0.0008533330001228023,
+  "end_to_end": 156.5604075480005,
+  "run_directory": "pilot/dh-embedded/01/attempt-01"
+}

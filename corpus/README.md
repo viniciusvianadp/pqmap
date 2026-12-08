@@ -11,8 +11,10 @@ evaluation outputs for the distribution-build experiments.
 | Cross-architecture v5 | [Pair set](reanalysis-v2/pairs-cross-arch-v5/) and [matched benchmark](reanalysis-v2/cross-arch-v5-test-candidates/) | [Record](reanalysis-v2/reproduction-record/cross-arch-v5/) |
 
 The [original category labels and review inputs](../labels/) are available.
-The original checkpoint's exact training corpus is undocumented. Timing
-directories retain preliminary pilot results.
+The original checkpoint's exact training corpus is undocumented.
+The [completed v4 screening benchmark](reanalysis-v2/screening-timing-v4/)
+contains 12 pilots and 60 measured trials. Earlier timing directories
+retain preliminary pilot results.
 
 ## V2 and v3 script map
 

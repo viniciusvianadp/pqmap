@@ -1,0 +1,15 @@
+{
+  "binary": "hogweed",
+  "repetition": 1,
+  "phase": "pilot",
+  "binary_sha256": "480675ed8d58f9266ced954eb746c74a6c4ae3479bf5dccbcbc56ff0c814b9e4",
+  "exported_functions": 642,
+  "eligible_functions": 642,
+  "embedded_functions": 642,
+  "returned_candidates": 10,
+  "analysis_and_export": 12.581851440001628,
+  "query_embedding_including_model_load": 1516.9215907539983,
+  "retrieval": 0.008897920000890736,
+  "end_to_end": 1532.7856542840018,
+  "run_directory": "pilot/hogweed/01/attempt-01"
+}
