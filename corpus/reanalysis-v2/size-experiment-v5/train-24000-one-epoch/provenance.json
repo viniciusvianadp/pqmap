@@ -1,0 +1,62 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-u",
+    "-m",
+    "Training.train",
+    "train",
+    "--model-path",
+    "/content/drive/MyDrive/dejina/checkpoints/pq_v5_noname_balanced/best",
+    "--train-ds",
+    "/content/drive/MyDrive/dejina/corpus/reanalysis-v2/size-experiment-v5/tokenized-24000/train",
+    "--eval-ds",
+    "/content/drive/MyDrive/dejina/corpus/reanalysis-v2/size-experiment-v5/tokenized-24000/validation",
+    "--output-dir",
+    "/content/drive/MyDrive/dejina/corpus/reanalysis-v2/size-experiment-v5/train-24000-one-epoch",
+    "--batch-size",
+    "2",
+    "--eval-batch-size",
+    "8",
+    "--epochs",
+    "1",
+    "--lr",
+    "1e-5",
+    "--warmup-steps",
+    "10",
+    "--logging-step",
+    "50",
+    "--eval-steps",
+    "1000",
+    "--save-steps",
+    "2000",
+    "--balanced-label-batches",
+    "--seed",
+    "20261129"
+  ],
+  "environment": {
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "gpu": "Tesla T4",
+    "cuda": "13.0",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.22.1",
+      "datasets": "4.8.5",
+      "accelerate": "1.15.0",
+      "numpy": "2.4.6",
+      "pytorch-warmup": "0.2.0"
+    },
+    "revision": null
+  },
+  "dataset_manifest_sha256": "1028a7afcb7a7fa6c0ddd7a03c14098a866497236a83a492bc4176457f562c6a",
+  "tokenized_manifest_sha256": "e38714b165547d3e8733f591bc5acf8dea940c46a391b3a0f783502185a673fd",
+  "parent_and_tokenizer_record_sha256": "4d2eb00992b9d0b493c18c5aa9ed3a79372457640da890fdb0c360e83f5016dc",
+  "training_code_sha256": {
+    "Training/data_handler.py": "01a242eb16197d85a0b2e0caf0cf9ecafd4e9d2cc093a03eb5e186c1f9c2226a",
+    "Training/data.py": "ed0704f534276c57c2bcdecbb5919c25bb9bd92b72793241af8d0b9e19445831",
+    "Training/inference.py": "aa420a407a85bc9c058e836d44967c27e114b40b964a44c86c06805e469d647d",
+    "Training/__init__.py": "55f9227b6a1989d0dcb899f4e9bccfeac213ed9e5e6e7bc2facff03922b3cebe",
+    "Training/modeling.py": "a15f86b3df598157f244f1311ec3f7fa1ace61dff76977cd8766b80610b54fe0",
+    "Training/trainer.py": "45c0d33c0f478e3c798111fe00a323baa09459ba75b03be78eb241f2b4abb0bb",
+    "Training/train.py": "e861583c6f155ee02abf998741259beef956fd022084190c84d97397f255fb5f"
+  }
+}
