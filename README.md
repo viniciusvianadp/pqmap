@@ -1,7 +1,5 @@
 # PQMap
 
-See [Thesis evaluation artifacts](corpus/README.md) for the published corpus layout and evaluation commands.
-
 **Mapping Post-Quantum Migration Risk in Binary Cryptographic Code**
 
 PQMap is an embedding-based workflow for finding cryptographic functions in
@@ -15,6 +13,25 @@ binary contains a vulnerability in the traditional software-security sense.
 Instead, it helps prioritize functions related to classical
 public-key cryptography such as RSA, DH, DSA, ECDH, ECDSA, or EdDSA, which are
 relevant to migration in a post-quantum threat model.
+
+## Thesis releases
+
+The releases below provide the experimental artifacts associated with
+the thesis. See the [corpus documentation](corpus/README.md) for dataset
+structure and evaluation commands, and the
+[supplementary reproduction guide](corpus/reanalysis-v2/SUPPLEMENTARY-EXPERIMENTS.md)
+for additional experiments, validation procedures and
+[archive checksums](corpus/reanalysis-v2/SUPPLEMENTARY-SHA256SUMS).
+
+| Release | Contents |
+| --- | --- |
+| [Main reproduction release](https://github.com/viniciusvianadp/pqmap/releases/tag/thesis-v1) | Original and v5 checkpoints, tokenizer, corpus and CLI demo. |
+| [Training size](https://github.com/viniciusvianadp/pqmap/releases/tag/thesis-training-size-24k) | Artifacts for the comparison of 16,000 and 24,000 training pairs. |
+| [Cross-architecture training](https://github.com/viniciusvianadp/pqmap/releases/tag/thesis-cross-arch-replay) | Repeated v5 fine-tuning and per-query exact-function retrieval results for Mbed TLS and Nettle. |
+| [Compiler optimization](https://github.com/viniciusvianadp/pqmap/releases/tag/thesis-compilation-robustness) | Retrieval across six Mbed TLS builds, including inference with three additional training seeds. |
+| [Screening reference gallery](https://github.com/viniciusvianadp/pqmap/releases/tag/thesis-screening-v4) | The 16 references used in the whole-binary timing benchmark (pre-release). |
+| [Whole-binary screening](https://github.com/viniciusvianadp/pqmap/releases/tag/thesis-screening-replay) | Timing records for 12 binaries, candidate rankings, L4 replay and FP32 controls. |
+| [Scalable retrieval](https://github.com/viniciusvianadp/pqmap/releases/tag/thesis-scalable-retrieval) | Frozen embeddings and exact and HNSW search results for galleries of up to 100,000 references. |
 
 ## Repository Layout
 
