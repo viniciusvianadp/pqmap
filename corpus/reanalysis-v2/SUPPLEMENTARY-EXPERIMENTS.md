@@ -24,6 +24,8 @@ selected file reports `OK`.
 | Compiler optimization | `pqmap-compiler-evidence-v1.tar.gz` | `pqmap-b-compiler-01.zip` |
 | Whole-binary screening | `pqmap-screening-evidence-v1.tar.gz` | `pqmap-replay-01-full-controls.zip` |
 | HNSW search | `pqmap-hnsw-evidence-v1.tar.gz` | `pqmap-hnsw-replay-v1.tar.gz` |
+| Cross-architecture v5 training | [Training record](reproduction-record/cross-arch-v5/) | `pqmap-v5-training-replay-v1.zip` |
+| Exact-function retrieval | [Matched benchmark](cross-arch-v5-test-candidates/) | `pqmap-v5-retrieval-replay-v1.zip` |
 
 ## Compiler optimization
 
@@ -350,7 +352,7 @@ Regenerating the vectors also requires the original normalized texts.
 
 Generative AI helped draft the reproduction instructions and verification
 code, run checks and compare the results with the original records. The
-instructions were manually reviewed. GPU inference and screening were
+instructions were manually reviewed. Fine-tuning, GPU inference and screening were
 repeated in Google Colab. The library builds, Ghidra exports and HNSW
 benchmarks were repeated locally.
 
@@ -418,11 +420,56 @@ returned files. The evidence archive stores one copy of the vectors.
 Rescoring the replay rankings with the regenerated vectors reproduced the
 reported search fidelity metrics.
 
+### Cross-architecture v5 training and retrieval replay
+
+Starting from retained exports and metadata, we rebuilt five pair sets.
+All 20 JSONL files and both v5 tokenized Arrow splits matched the archived
+files byte for byte. We repeated the 8,000-step v5 fine-tune on a Tesla T4
+with the same parent checkpoint, training code, hyperparameters and seed
+(20261129). The best validation loss was 0.367991 at step 6,000, compared
+with 0.405386 at step 7,000 originally. The best weights had different
+SHA-256 hashes. The cause of the divergence is undetermined.
+
+The table compares exact-function retrieval across versions against AMD64
+references. Each cell shows original v5 → replay. Each architecture uses
+33 Mbed TLS queries and 227 Nettle queries.
+
+| Library | Query | MRR | Recall@1 | Recall@5 | Recall@10 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Mbed TLS | AMD64 | 0.81936 → 0.82704 | 77.27% → 80.30% | 87.88% → 84.85% | 87.88% → 90.91% |
+| Mbed TLS | ARM64 | 0.76447 → 0.75148 | 68.18% → 71.21% | 84.85% → 81.82% | 87.88% → 84.85% |
+| Nettle | AMD64 | 0.91078 → 0.89465 | 85.79% → 83.59% | 98.24% → 97.80% | 99.56% → 99.12% |
+| Nettle | ARM64 | 0.87591 → 0.85130 | 80.95% → 76.54% | 96.48% → 96.48% | 99.12% → 99.56% |
+
+Despite lower validation loss, replay MRR fell in three conditions.
+Both v5 runs exceeded the parent in MRR only for Mbed TLS on AMD64.
+For Nettle, original v5 exceeded v4 on both architectures and replay v5
+fell below v4 on both. One replay cannot establish how often these
+comparisons reverse. The thesis retains the original measurements.
+
+Compare `status.json` in the training ZIP with `comparison.json` in the
+retrieval ZIP. For each filename under `best_sha256`, check that the
+`actual` hash matches the corresponding entry under `checkpoint`.
+The training archive omits a duplicate of the tracked
+[tokenization manifest](reproduction-record/cross-arch-v5/tokenized-manifest.json).
+Use `status.json` for the replay command and hashes. The bundled
+`training-command.txt` and `best-checkpoint.sha256` describe the original run.
+
+For each retrieval JSONL, match query and target endpoint IDs to
+`<family>/results/<condition>/v5-retrieval.jsonl` in the matched benchmark.
+For each query, average reciprocal rank over the inclusive interval
+`rank_first` through `rank_last`. Recall@k is the fraction of those ranks
+at most k. Average each metric across queries within the condition.
+Compare with `parent-retrieval.json` and `v4-retrieval.json` in the same
+directory. The archives contain reports only. Repeating inference with
+the replay weights requires the separately saved step 6,000 checkpoint.
+
 ### Limits of validation
 
 All 12 screening inputs were reconstructed. Only the CPU pilot for
 `dh-exchange` was repeated. Both speedup estimates use the historical CPU
-measurements. The checks used existing checkpoints and some locally
-retained inputs, including the ordered index texts. They did not repeat
-training or reconstruct every source corpus from scratch. Independent
-reproduction of the entire workflow from public materials remains open.
+measurements. The v5 replay started from the saved parent checkpoint.
+We did not retrain the parent or the additional compiler-study seeds.
+Corpus reconstruction used retained inputs, including Ghidra exports
+and the earlier distribution catalog. Independent reproduction of the
+entire workflow from public materials remains open.
