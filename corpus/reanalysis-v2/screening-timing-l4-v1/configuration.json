@@ -1,0 +1,105 @@
+{
+  "gpu_and_cuda": [
+    "NVIDIA L4",
+    "13.0"
+  ],
+  "precision": "fp16 autocast",
+  "binaries": {
+    "dh-exchange": {
+      "path": "/content/pqmap-l4/corpus/reanalysis-v2/demo-fixtures/dh_exchange",
+      "bytes": 16280,
+      "sha256": "45595d65576bc975f8bd057765d12cb388c12f16ec6abb1efec08f8af54b9567"
+    },
+    "rsa-verify": {
+      "path": "/content/pqmap-l4/corpus/reanalysis-v2/demo-fixtures/rsa_verify",
+      "bytes": 16152,
+      "sha256": "a0b803d34b3ed3c000cd5b64e4fd65c96c3a37ab3c124b94b22bfabb39ab88c5"
+    },
+    "dh-embedded": {
+      "path": "/content/pqmap-l4/corpus/reanalysis-v2/demo-fixtures/dh_embedded.so",
+      "bytes": 25768,
+      "sha256": "0adbb20cc4a546e7faddf24d59998828ad7be4a7b139c02ee93bf4f8267304bc"
+    },
+    "mbedx509": {
+      "path": "/content/pqmap-l4/corpus/reanalysis-v2/ghidra-analysis-v2-bookworm/inputs/67de5676f6a8c5bd/libmbedx509.so.2.28.3",
+      "bytes": 133192,
+      "sha256": "67de5676f6a8c5bda93f35ebf21322975d567685394874729cb879c081c7538d"
+    },
+    "mbedtls": {
+      "path": "/content/pqmap-l4/corpus/reanalysis-v2/ghidra-analysis-v2-bookworm/inputs/cab1055c946ab86f/libmbedtls.so.2.28.3",
+      "bytes": 202760,
+      "sha256": "cab1055c946ab86f87fbd67af898a9d96cee6497c6ed9085a036a3bab630c297"
+    },
+    "hogweed": {
+      "path": "/content/pqmap-l4/corpus/reanalysis-v2/ghidra-analysis-v2-bookworm/inputs/480675ed8d58f926/libhogweed.so.6.6",
+      "bytes": 292856,
+      "sha256": "480675ed8d58f9266ced954eb746c74a6c4ae3479bf5dccbcbc56ff0c814b9e4"
+    },
+    "nettle": {
+      "path": "/content/pqmap-l4/corpus/reanalysis-v2/ghidra-analysis-v2-bookworm/inputs/63f8ec7a41906ad6/libnettle.so.8.6",
+      "bytes": 317544,
+      "sha256": "63f8ec7a41906ad65a800d27294cdbb34bf6c709252a575ed513a3c048d71019"
+    },
+    "libsodium": {
+      "path": "/content/pqmap-l4/corpus/reanalysis-v1/inputs/debian/bookworm/libsodium-debian-bookworm-x86_64-linux-gnu-libsodium_pseudo/usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0",
+      "bytes": 359112,
+      "sha256": "703b3f766ce3f4a0c6bb67790763ccc87c50c6efa15c6f6559007ee719b6fb5e"
+    },
+    "libssl": {
+      "path": "/content/pqmap-l4/corpus/reanalysis-v2/ghidra-analysis-v2-bookworm/inputs/cab3f5b0a1febd4a/libssl.so.3",
+      "bytes": 688160,
+      "sha256": "cab3f5b0a1febd4a80db5319f3bca4a9378c797dc6e5dc8bce36a575eaa77e78"
+    },
+    "mbedcrypto": {
+      "path": "/content/pqmap-l4/corpus/reanalysis-v2/ghidra-analysis-v2-bookworm/inputs/c04f91fdb172e17d/libmbedcrypto.so.2.28.3",
+      "bytes": 501808,
+      "sha256": "c04f91fdb172e17ddb21c9e0b75c04cb4f802bdfc40bb65484550746cd0019a8"
+    },
+    "libgcrypt": {
+      "path": "/content/pqmap-l4/corpus/reanalysis-v1/inputs/debian/bookworm/libgcrypt-debian-bookworm-x86_64-linux-gnu-libgcrypt_pseudo/usr/lib/x86_64-linux-gnu/libgcrypt.so.20.4.1",
+      "bytes": 1332480,
+      "sha256": "14d0ad938ee07d31ad774567059ac3bb1139e692c6ad21a1450785e880eeb1e8"
+    },
+    "libcrypto": {
+      "path": "/content/pqmap-l4/corpus/reanalysis-v2/ghidra-analysis-v2-bookworm/inputs/aa01e614af634bc7/libcrypto.so.3",
+      "bytes": 4742424,
+      "sha256": "aa01e614af634bc7c8b678c9250b5c4f613c61989bacf0a5d6aed6570e7dcabd"
+    }
+  },
+  "gallery": "/content/pqmap-l4/corpus/reanalysis-v2/demo-galleries/v5-public-key-plus-dhm-ecdh",
+  "gallery_manifest_sha256": "2a1f4672633300e9fa5a8ce885d4b5c98e8ad63f62a84a0cc24a3dbf15e76983",
+  "gallery_size": 16,
+  "embedding_batch_size": 4,
+  "max_length": 512,
+  "threads": 4,
+  "mode": "whole-binary screening; cuda; fresh CLI and Ghidra workspace",
+  "os_cache": "Normal operating-system cache behavior; no cache flush",
+  "timing_scope": "Subprocess launch to exit, including persisted results and logging",
+  "software": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.25.1",
+    "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)",
+    "ghidra_properties": "application.revision.ghidra-Ghidra_12.2_build=\napplication.build.date=2026-Nov-10 2135 GMT\napplication.build.date.short=20261110\napplication.name=Ghidra\napplication.version=12.2\napplication.release.name=DEV\napplication.layout.version=3\napplication.gradle.min=9.1\napplication.gradle.max=\napplication.java.min=25\napplication.java.max=\napplication.java.compiler=25\napplication.python.supported=3.15, 3.14, 3.13, 3.12, 3.11, 3.10, 3.9\n",
+    "headless": "/content/pqmap-l4/ghidra/support/analyzeHeadless",
+    "headless_sha256": "a59a302c3bf61767fc142bcb594db226529787a15623e72197a4305c789b9970",
+    "source_revision": "2c356ca5db0a490770d946fba5f89195c5eceaa6",
+    "source_sha256": {
+      "Evaluation/screening_timing.py": "d9ae9ebc1d95ee56fd1eb8c44f352ede50398bc201d9100fd23a9b0a5430bc1e",
+      "Inference/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Inference/demo.py": "ced782a0a15733e156b0440077ed73f73d58ba89afd4cede3a5ec923468f5533",
+      "Inference/demo_dependency.py": "65474196b9eb1e0a5bf4270e65b67efdbb18ff15eaba12dcd437abc88914fccf",
+      "Analyzer/Analyzer.py": "c13c248aa78d04400d6982d8d36daf9e68421f87260e137051c3caf8e6980c37",
+      "Analyzer/GhidraAnalyzer.py": "761ae5d2b26865b98e2ed47411a90c379d70c9840d53e36a12e2a896c8b52e41",
+      "Analyzer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Analyzer/ExportPseudo.java": "2e898a72a1d0ce472afea859a5dfcd07b7abe9f59ac9bb84a49fdf95f0962434",
+      "DatasetBuilder/build_pairs.py": "d7bc309c37273722a5f6475ca312610c5ef6986a5db2e2805e74ec2b83e4272b",
+      "Evaluation/evaluate_version_retrieval.py": "032bf7895d80772d28793c2faa143803909bd798bc03d108cb98472114578d44"
+    }
+  },
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu_models": [
+    "Intel(R) Xeon(R) CPU @ 2.20GHz"
+  ],
+  "logical_cpus_available": 12
+}

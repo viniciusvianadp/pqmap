@@ -1,0 +1,4 @@
+binary,matches_cpu,matches_mixed,same_shortlist_as_cpu,changed_top1,changed_rankings
+mbedtls,True,False,True,0,0
+libgcrypt,True,False,True,0,0
+libssl,True,False,True,0,0

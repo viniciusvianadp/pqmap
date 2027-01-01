@@ -1,0 +1,18 @@
+{
+  "cpu_seconds": 45815.14624546805,
+  "l4_seconds": 1079.5546087619996,
+  "speedup": 42.438933494997045,
+  "exact_trials": 45,
+  "shared": 500,
+  "top1": 500,
+  "membership": 495,
+  "ordered": 490,
+  "compared_scores": 2495,
+  "mean_gap": 7.40935902796193e-05,
+  "max_gap": 0.0008974671363830566,
+  "controls": [
+    "libgcrypt",
+    "libssl",
+    "mbedtls"
+  ]
+}

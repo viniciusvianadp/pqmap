@@ -1,0 +1,26 @@
+{
+  "gcc-O0": {
+    "units": 87,
+    "sha256": "51a03b479bbce7da4e3b06863a401d09e84209ed902875b6319b95a87a25c204"
+  },
+  "gcc-O2": {
+    "units": 87,
+    "sha256": "9d040bd2221254c995962ad97ac2c6ef5376077286b55ec1c60eb22e93cef14f"
+  },
+  "gcc-O3": {
+    "units": 87,
+    "sha256": "bd87c9a6ad2da7c769bf74eeb72fa6d01aac30de1a4982cd56b708874ea29108"
+  },
+  "clang-O0": {
+    "units": 87,
+    "sha256": "23cd62c6bd54d49350ff1eeda2abfc47a524b53c1b0631a7c3ff43bdc800894d"
+  },
+  "clang-O2": {
+    "units": 87,
+    "sha256": "9ed361ecb3a234d6403b439e1ccd2ed879bcb6fcc02c6dbad13b473539e0ae4c"
+  },
+  "clang-O3": {
+    "units": 87,
+    "sha256": "249af782be5d2ff4baebf0c2f3dd116527b9343746e1cb8f1424cf3f2e07932d"
+  }
+}

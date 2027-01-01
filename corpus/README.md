@@ -16,6 +16,12 @@ The [completed v4 screening benchmark](reanalysis-v2/screening-timing-v4/)
 contains 12 pilots and 60 measured trials. Earlier timing directories
 retain preliminary pilot results.
 
+## Supplementary results
+
+[Recalculate the reported results](reanalysis-v2/SUPPLEMENTARY-EXPERIMENTS.md)
+for compiler optimization, CPU versus L4 screening and HNSW search fidelity.
+The guide includes construction steps, input hashes and limits on fresh runs.
+
 ## V2 and v3 script map
 
 | Stage | Scripts |
