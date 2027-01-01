@@ -32,6 +32,8 @@ def build_analyzer(name: str, args: argparse.Namespace) -> Analyzer:
             cache_dir=args.cache_dir,
             java_opts=args.java_opts,
             library=args.library,
+            graph_only=args.graph_only,
+            include_direct_calls=args.include_direct_calls,
         )
     return cls()
 
@@ -74,6 +76,11 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--infer-script-path", default=None, help="Path to script to run inference (pseudo JSON) (optional).")
     p.add_argument("--repr-timeout", type=int, default=None, help="Optional timeout for representation stage.")
     p.add_argument("--library", default=None, help="Optional library label to embed in pseudo JSON.")
+    graph = p.add_mutually_exclusive_group()
+    graph.add_argument("--include-direct-calls", action="store_true",
+                       help="Add direct_callees to the normal pseudocode export.")
+    graph.add_argument("--graph-only", action="store_true",
+                       help="Export addresses and direct callees only, skipping decompilation and embeddings.")
     return p.parse_args()
 
 
@@ -88,6 +95,9 @@ def main() -> None:
     except AnalyzerError as exc:
         raise SystemExit(f"Analysis failed: {exc}")
 
+    if args.graph_only:
+        print(f"Analysis complete with {analysis.tool}; graph at {analysis.pseudo_path}")
+        return
     if not args.representation:
         print(f"Analysis complete with {analysis.tool}; pseudo at {analysis.pseudo_path}")
         return

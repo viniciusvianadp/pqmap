@@ -6,6 +6,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import java.util.HashSet;
+import java.util.TreeSet;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -33,6 +34,22 @@ public class ExportPseudo extends ghidra.app.script.GhidraScript {
         }
     }
 
+    private Set<Function> directTargets(Function caller, FunctionManager fm) throws Exception {
+        Set<Function> targets = new HashSet<>();
+        var instructions = currentProgram.getListing().getInstructions(caller.getBody(), true);
+        while (instructions.hasNext()) {
+            monitor.checkCancelled();
+            Instruction instruction = instructions.next();
+            var flow = instruction.getFlowType();
+            if (!flow.isCall() || flow.isComputed()) continue;
+            for (var address : instruction.getFlows()) {
+                Function target = fm.getFunctionAt(address);
+                if (target != null) targets.add(target);
+            }
+        }
+        return targets;
+    }
+
     @Override
     protected void run() throws Exception {
         String[] args = getScriptArgs();
@@ -45,14 +62,23 @@ public class ExportPseudo extends ghidra.app.script.GhidraScript {
 
         Set<String> requested = new HashSet<>();
         String entryName = null;
+        boolean graphOnly = false;
+        boolean includeDirectCalls = false;
         for (int i = 2; i < args.length; i++) {
-            if (args[i].startsWith("--direct-calls-from=")) {
+            if ("--graph-only".equals(args[i])) {
+                graphOnly = true;
+            } else if ("--include-direct-calls".equals(args[i])) {
+                includeDirectCalls = true;
+            } else if (args[i].startsWith("--direct-calls-from=")) {
                 entryName = args[i].substring("--direct-calls-from=".length());
             } else {
                 requested.add(args[i]);
             }
         }
 
+        if (graphOnly && includeDirectCalls) {
+            throw new IllegalArgumentException("Choose either --graph-only or --include-direct-calls");
+        }
         FunctionManager fm = currentProgram.getFunctionManager();
         Set<Function> targets = new HashSet<>();
         if (entryName != null) {
@@ -63,20 +89,11 @@ public class ExportPseudo extends ghidra.app.script.GhidraScript {
                 entry = f;
             }
             if (entry == null) throw new IllegalArgumentException("Entry point not found: " + entryName);
-            var instructions = currentProgram.getListing().getInstructions(entry.getBody(), true);
-            while (instructions.hasNext()) {
-                Instruction instruction = instructions.next();
-                var flow = instruction.getFlowType();
-                if (!flow.isCall() || flow.isComputed()) continue;
-                for (var address : instruction.getFlows()) {
-                    Function target = fm.getFunctionAt(address);
-                    if (target != null) targets.add(target);
-                }
-            }
+            targets = directTargets(entry, fm);
         }
 
         DecompInterface iface = new DecompInterface();
-        iface.openProgram(currentProgram);
+        if (!graphOnly) iface.openProgram(currentProgram);
 
         ConsoleTaskMonitor monitor = new ConsoleTaskMonitor();
 
@@ -92,6 +109,21 @@ public class ExportPseudo extends ghidra.app.script.GhidraScript {
         for (Function f : fm.getFunctions(true)) {
             if (entryName != null && !targets.contains(f)) continue;
             if (!requested.isEmpty() && !requested.contains(f.getName())) continue;
+            String entryAddress = f.getEntryPoint().toString();
+            JsonObject json = new JsonObject();
+            json.addProperty("address", entryAddress);
+            if (includeDirectCalls || graphOnly) {
+                var addresses = new TreeSet<String>();
+                for (Function target : directTargets(f, fm)) {
+                    if (!target.isExternal()) addresses.add(target.getEntryPoint().toString());
+                }
+                JsonArray callees = new JsonArray();
+                for (String address : addresses) callees.add(address);
+                json.add("direct_callees", callees);
+            }
+            res.add(entryAddress, json);
+            if (graphOnly) continue;
+
             String code = "";
             try {
                 var decRes = iface.decompileFunction(f, 60, monitor);
@@ -127,8 +159,6 @@ public class ExportPseudo extends ghidra.app.script.GhidraScript {
             long start_effective_addr = f.getEntryPoint().getOffset();
             long end_effective_addr = f.getBody().getMaxAddress().getOffset();
 
-            JsonObject json = new JsonObject();
-            json.addProperty("address", f.getEntryPoint().toString());
             json.addProperty("start_effective_addr", "0x" + Long.toHexString(start_effective_addr));
             json.addProperty("decompiled_code", code);
             json.addProperty("project", programPath);
@@ -162,7 +192,7 @@ public class ExportPseudo extends ghidra.app.script.GhidraScript {
                 callSites.add(site);
             }
             json.add("call_sites", callSites);
-            res.add(f.getEntryPoint().toString(), json);
+
         }
 
         Gson gson = new GsonBuilder().setPrettyPrinting().create();

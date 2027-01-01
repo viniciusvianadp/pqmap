@@ -70,6 +70,18 @@ python3 tool.py \
 Each output JSON contains one record per discovered function, including name,
 address, size, basic-block count, opcode hash, and decompiled pseudo-code.
 
+The default export preserves the original JSON format, including incoming
+`call_sites`. Choose at most one optional mode for direct internal calls:
+
+| CLI option | GhidraAnalyzer option | Output |
+| --- | --- | --- |
+| `--include-direct-calls` | `include_direct_calls=True` | Normal records plus sorted, distinct `direct_callees` addresses |
+| `--graph-only` | `graph_only=True` | Only addresses and `direct_callees`, skipping decompilation and embeddings |
+
+The existing Python `direct_calls_from` option filters the functions to export
+independently of these modes. For filtered exports, a callee address may refer
+to a function outside the selected subset.
+
 ### 2. Build Pair Dataset
 
 Pair construction uses canonical function identities from

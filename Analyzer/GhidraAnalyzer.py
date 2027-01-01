@@ -24,7 +24,12 @@ class GhidraAnalyzer(Analyzer):
         library: Optional[str] = None,
         export_names: tuple[str, ...] = (),
         direct_calls_from: Optional[str] = None,
+        graph_only: bool = False,
+        include_direct_calls: bool = False,
     ) -> None:
+        if graph_only and include_direct_calls:
+            raise ValueError("Choose either graph_only or include_direct_calls")
+        self.include_direct_calls = include_direct_calls
         self.headless_path = self._resolve_headless(headless_path)
         self.script_path = self._resolve_script(script_path)
         root = Path(__file__).resolve().parent.parent
@@ -36,6 +41,7 @@ class GhidraAnalyzer(Analyzer):
         self.library = library
         self.export_names = export_names
         self.direct_calls_from = direct_calls_from
+        self.graph_only = graph_only
 
     def analyze(self, binary_path: str, output_path: str, timeout: Optional[int] = None) -> AnalysisResult:
         bin_path = Path(binary_path).expanduser().resolve()
@@ -77,8 +83,12 @@ class GhidraAnalyzer(Analyzer):
             str(script),
             str(output),
         ]
-        if self.library or self.export_names or self.direct_calls_from:
+        if self.library or self.export_names or self.direct_calls_from or self.graph_only or self.include_direct_calls:
             cmd.append(self.library or "unknown")
+            if self.graph_only:
+                cmd.append("--graph-only")
+            elif self.include_direct_calls:
+                cmd.append("--include-direct-calls")
             cmd.extend(self.export_names)
             if self.direct_calls_from:
                 cmd.append(f"--direct-calls-from={self.direct_calls_from}")
