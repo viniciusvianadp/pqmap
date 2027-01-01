@@ -1,5 +1,7 @@
 # PQMap
 
+See [Thesis evaluation artifacts](corpus/README.md) for the published corpus layout and evaluation commands.
+
 **Mapping Post-Quantum Migration Risk in Binary Cryptographic Code**
 
 PQMap is an embedding-based workflow for finding cryptographic functions in

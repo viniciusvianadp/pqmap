@@ -11,11 +11,27 @@ and [checkpoint and tokenizer verification](../README.md). The original model
 (`pq_v5_noname_balanced`) and the later cross-architecture v5 checkpoint are
 different models despite the original directory name.
 
+## Supplementary archives
+
+The three Python blocks run without the archives. For the detailed checks,
+use the corresponding files from [PQMap releases](https://github.com/viniciusvianadp/pqmap/releases).
+Place the selected archives in this directory and verify them with
+`sha256sum --ignore-missing -c SUPPLEMENTARY-SHA256SUMS`. Check that each
+selected file reports `OK`.
+
+| Experiment | Original evidence | Replay |
+| --- | --- | --- |
+| Compiler optimization | `pqmap-compiler-evidence-v1.tar.gz` | `pqmap-b-compiler-01.zip` |
+| Whole-binary screening | `pqmap-screening-evidence-v1.tar.gz` | `pqmap-replay-01-full-controls.zip` |
+| HNSW search | `pqmap-hnsw-evidence-v1.tar.gz` | `pqmap-hnsw-replay-v1.tar.gz` |
+
 ## Compiler optimization
 
 The [directional results](compiler-study/common-mrr.csv) cover six builds of
 Mbed TLS 3.6.6. Each row compares one query build against another gallery
-build. Each direction has equal weight. The original checkpoint gave
+build. Each direction has equal weight.
+Each query targets the same function name in a different build. The original
+checkpoint gave
 0.7960 mean reciprocal rank (MRR) overall, 0.9663 for O2 versus O3 within
 a compiler, and 0.7403 for O0 versus an optimized build within a compiler.
 
@@ -68,8 +84,10 @@ for cc in gcc clang; do
 done
 ```
 
-1. Check the 87 compilation commands per build for one optimization flag and
-   `-DNDEBUG`. Compare the stripped files with [builds.json](compiler-study/builds.json).
+1. Check the 87 commands that compile C files in each verbose build log
+   for one optimization flag and `-DNDEBUG`. The CMake compilation database
+   also lists targets outside the build. Compare the stripped files with
+   [builds.json](compiler-study/builds.json).
    Record any changed hashes as new builds.
 2. Use Ghidra 12.2 headless with the exporter identified in the environment
    record (available at Git revision `2c356ca`). Import each library separately,
@@ -87,7 +105,14 @@ done
    Rank normalized vectors by dot product. For a target with b strictly higher
    scores and t equal scores including itself, average 1/r over ranks b+1 to b+t.
    Average over queries, then directions. The three seed columns record separate
-   fine-tunes. Their weights and per-query rankings are outside this snapshot.
+   fine-tunes. The replay ZIP contains per-query ranks and tie counts for
+   all four checkpoints. The three fine-tuned weights are outside the archive.
+
+For each model, filter `compiler/<model>/directions.csv` in the replay ZIP
+to `pool == common`. Join on `query` and `gallery` and round each MRR to
+five decimal places before comparing it with the corresponding column in
+`common-mrr.csv`. The `full` rows use all eligible gallery functions and
+answer a different question.
 
 ## CPU and L4 screening
 
@@ -191,7 +216,7 @@ For the L4 comparison, run one pilot and five measured trials per binary in
 fresh processes and Ghidra workspaces. Use four CPU threads, batches of four,
 512 tokens and FP16 autocast for embedding. Keep Ghidra and retrieval on the
 host. Measure from subprocess launch through exit including result writes.
-Keep normal OS caching. Repeat affected cases with FP32 and TF32 disabled.
+Keep normal OS caching. Repeat affected cases in FP32 with autocast and TF32 disabled.
 Hardware and precision both changed between environments.
 
 ### Verify individual rankings
@@ -247,6 +272,10 @@ plan = json.loads(plan_file.read_text())
 manifest = json.loads((root / "manifest.json").read_text())
 assert hashlib.sha256(plan_file.read_bytes()).hexdigest() == manifest["plan"]
 assert plan["texts_sha256"] == manifest["run"]["texts_sha256"]
+replay = json.loads((root / "embedding-replay.json").read_text())
+assert replay["session"]["state"] == "complete"
+assert len(replay["shards"]) == 38 and replay["shards"] == manifest["shards"]
+assert all(replay["run"][k] == v for k, v in manifest["run"].items())
 assert plan["seed"] == manifest["seed"] == 46083035
 assert plan["query_count"] == 448 and plan["total"] == 100000
 with (root / "summary.csv").open(newline="") as f:
@@ -272,7 +301,8 @@ chosen after observing misses in the first experiment.
 ### Reconstruct the workload
 
 1. The [pool plan](vector-index-v2/plan.json) records source hashes, held-out
-   binaries and the seed. Merge endpoints in order from cross-architecture v5,
+   binaries and the seed. The record and text hashes cover the decompressed
+   JSON bytes. Merge endpoints in order from cross-architecture v5,
    distribution v1, multi-build v4, expanded v3 and priority v2. Keep the first
    record for each binary SHA-256 and address. Block both endpoints of the v5
    training and validation pairs by canonical identity for query selection.
@@ -309,14 +339,39 @@ chosen after observing misses in the first experiment.
    for best-score misses.
 
 Exact reconstruction requires the original ordered records and exports, including
-the earlier distribution inputs. The manifests identify them by hash. The raw
-vectors, per-query rankings and timing traces are outside this compact record.
+the earlier distribution inputs. The manifests identify them by hash. To check the
+saved rankings, extract both HNSW archives into the same directory. Install
+the dependencies in `hnsw/requirements.txt` and run
+`python3 hnsw/compare.py replay`. See `hnsw/README.md` for a fresh graph
+build. The evidence archive includes the vectors and ordered row metadata.
+Regenerating the vectors also requires the original normalized texts.
 
 ## AI assistance and validation scope
 
 Generative AI helped draft the reproduction instructions and verification
 code, run checks and compare the results with the original records. The
-author reviewed the instructions and ran the L4 replay in Google Colab.
+instructions were manually reviewed. GPU inference and screening were
+repeated in Google Colab. The library builds, Ghidra exports and HNSW
+benchmarks were repeated locally.
+
+### Compiler study replay
+
+Rebuilding the six libraries reproduced the binary hashes, all 4,071
+normalized function inputs and the 642 shared identities. Inference on a
+Tesla T4 used FP16 autocast and Transformers 5.22.1. Recalculation from the
+per-query ranks and ties reproduced all 120 directional MRR values at the
+five decimal places recorded in the original table.
+
+| Checkpoint | Replay mean MRR across 30 directions |
+| --- | ---: |
+| Original | 0.79596 |
+| Seed 20261129 | 0.70397 |
+| Seed 20261130 | 0.78177 |
+| Seed 20261201 | 0.72013 |
+
+The original checkpoint reproduced the within-compiler means of 0.9663
+for O2 versus O3 and 0.7403 for O0 versus optimized builds. Agreement
+at the recorded precision does not establish identical per-query rankings.
 
 ### NVIDIA L4 replay
 
@@ -342,16 +397,32 @@ adjacent configuration in the [screening calculation](#cpu-and-l4-screening).
 Compare the sum of medians and the ratio with the replay column above.
 The assertions against `agreement.json` apply only to the original records.
 
-### Other checks and limitations
+### HNSW replay
 
-Local checks recomputed the reported aggregates, verified input hashes,
-rebuilt all six compiler-study libraries and reproduced the normalized
-pseudocode for the 642 shared functions. They also reconstructed all 12
-screening inputs and ran one CPU pilot. Using the original stored vectors,
-the checks rebuilt HNSW build 0 at 5,000 and 100,000 references and
-reproduced the rankings at both search depths.
+The local replay rebuilt 30 graphs from the saved embeddings across six
+gallery sizes and five insertion orders. Both search depths reproduced
+every ordered top-five list for all 448 queries. All 26,880 approximate
+lists and 2,688 exhaustive lists matched, counting each query once per
+configuration. At 100,000 references the five builds again yielded seven
+best-score misses at efSearch 128 and two at 256.
 
-Some checks used locally retained artifacts outside this checkout. The
-author has not independently repeated the entire workflow. Validation did
-not repeat training, compiler-study model inference, the full CPU benchmark
-or generation of the HNSW embeddings.
+Latency varied. At 100,000 references the median of the five per-build
+median search times rose from 250.53 to 300.26 µs at 128 and from 464.49
+to 557.27 µs at 256. These measurements cover vector search only.
+
+A subsequent NVIDIA L4 run regenerated all 76,476 embeddings from the
+saved texts. All 38 shards were byte-for-byte identical to the originals.
+The [embedding replay record](vector-index-hnsw-v1/embedding-replay.json)
+includes the execution settings and SHA-256 digests computed from the
+returned files. The evidence archive stores one copy of the vectors.
+Rescoring the replay rankings with the regenerated vectors reproduced the
+reported search fidelity metrics.
+
+### Limits of validation
+
+All 12 screening inputs were reconstructed. Only the CPU pilot for
+`dh-exchange` was repeated. Both speedup estimates use the historical CPU
+measurements. The checks used existing checkpoints and some locally
+retained inputs, including the ordered index texts. They did not repeat
+training or reconstruct every source corpus from scratch. Independent
+reproduction of the entire workflow from public materials remains open.

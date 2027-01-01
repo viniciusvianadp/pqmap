@@ -20,7 +20,10 @@ retain preliminary pilot results.
 
 [Recalculate the reported results](reanalysis-v2/SUPPLEMENTARY-EXPERIMENTS.md)
 for compiler optimization, CPU versus L4 screening and HNSW search fidelity.
-The guide includes construction steps, input hashes and limits on fresh runs.
+The guide distinguishes the thesis measurements from the
+[replay results and limitations](reanalysis-v2/SUPPLEMENTARY-EXPERIMENTS.md#ai-assistance-and-validation-scope).
+Use the [archive checksums](reanalysis-v2/SUPPLEMENTARY-SHA256SUMS) to
+verify the separate evidence and replay files.
 
 ## V2 and v3 script map
 

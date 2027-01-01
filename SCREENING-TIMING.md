@@ -14,8 +14,8 @@ PyTorch CPU threads and a frozen 16-function reference gallery.
 
 ## Replay
 
-Run from the repository root with the project virtual environment and
-Ghidra installed. Place the ELF inputs and the frozen
+Run from the root of a Git checkout with the project virtual environment
+and Ghidra installed. The runner records the revision using `git rev-parse HEAD`. Place the ELF inputs and the frozen
 `v5-public-key-plus-dhm-ecdh` gallery in their recorded locations under the
 `../corpus/` workspace. Use the gallery manifest to identify and
 verify the checkpoint and tokenizer under `checkpoints/`.
@@ -41,4 +41,8 @@ The [FP32 control](corpus/reanalysis-v2/screening-fp32-control-v1/fp32-compariso
 checks ranking agreement for the three affected binaries.
 
 [Recalculate the speedup and check the input hashes](corpus/reanalysis-v2/SUPPLEMENTARY-EXPERIMENTS.md#cpu-and-l4-screening)
-using the published trial records. The comparison uses 16 references.
+using the recorded trials. The comparison uses 16 references.
+
+The [L4 replay](corpus/reanalysis-v2/SUPPLEMENTARY-EXPERIMENTS.md#nvidia-l4-replay)
+gave 42.26× using the same historical CPU baseline. All 60 measured trials
+and three FP32 controls reproduced their original ordered rankings and scores.
