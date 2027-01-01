@@ -17,9 +17,13 @@ if [[ ! -e "$record/best-checkpoint.sha256" ]]; then
   sha256sum "$model/config.json" "$model/model.safetensors" > "$record/best-checkpoint.sha256"
 fi
 sha256sum -c "$record/best-checkpoint.sha256"
-for name in training.log training-command.txt training-code.sha256 requirements-run.txt; do
+for name in training.log training-command.txt requirements-run.txt; do
   if [[ -f "$run/$name" ]]; then cp "$run/$name" "$record/$name"; fi
 done
+# Older run manifests included ignored scratch files alongside the training modules.
+if [[ -f "$run/training-code.sha256" ]]; then
+  sed '/_temp_notes[.]py$/d' "$run/training-code.sha256" > "$record/training-code.sha256"
+fi
 cp "$root/pairs-cross-arch-v5-tokenized/manifest.json" "$record/tokenized-manifest.json"
 
 for split in validation blind_test; do
